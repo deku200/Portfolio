@@ -752,9 +752,9 @@
     document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  /* hand the estimate to the contact form instead of making them retype it.
-     The form lives on the home page, so the estimate travels in sessionStorage
-     and main.js fills the form in when the link lands on /#contact. */
+  /* the request goes to Telegram: the link opens the chat, and the estimate is
+     put on the clipboard so it can be pasted there instead of retyped. It has
+     already reached the admin panel when "calculate" was pressed. */
   el("calc-send").addEventListener("click", () => {
     const p = payload();
     const spec = quote.lines.map((l) => "· " + (lang === "uk" ? l.uk : l.en) + " — " +
@@ -770,11 +770,10 @@
         (p.monthly ? "\nSupport: " + money(p.monthly) + "/mo" : "") +
         "\nIndustry: " + (p.niche || "not specified") +
         "\nDeveloper: " + p.developer);
+    const copied = el("calc-copied");
     try {
-      sessionStorage.setItem("slv_estimate", JSON.stringify({
-        contact: p.telegram || "", budget: "$" + quote.total, message,
-      }));
-    } catch (_) { /* storage blocked — the form simply opens empty */ }
+      navigator.clipboard.writeText(message).then(() => { if (copied) copied.hidden = false; }, () => {});
+    } catch (_) { /* no clipboard — the chat simply opens empty */ }
   });
 
   renderLines();

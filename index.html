@@ -44,7 +44,9 @@
   <meta name="twitter:image" content="https://www.slv-visual.online/img/og-cover.png" />
   <link rel="preload" href="/fonts/jetbrains-mono-v24-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jetbrains-mono-v24-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/style.css?v=__V__" />
+  <link rel="preload" href="/fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/home.css?v=__V__" />
 
   <!-- Structured data (schema.org) — kept in the static HTML so search engines
        and AI answer engines (which do not run JavaScript) can read the facts. -->
@@ -95,678 +97,108 @@
     ]
   }
   </script>
-__FAQ_LD__
 </head>
 <body>
 
-  <!-- Primary heading for search engines & assistive tech (visually hidden;
-       the visual brand mark <SV> in the header is the on-screen equivalent) -->
-  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"><span data-lang-block="uk">Розробка та створення сайтів під ключ — лендінги, корпоративні сайти та інтернет-магазини від $400. Студія slv_visual, Україна.</span><span data-lang-block="en">Website development from $400 — landing pages, corporate sites and online stores. slv_visual, a web development and product design studio in Ukraine.</span></h1>
-
-  <!-- No-JavaScript / AI-crawler fallback: the core, citable facts about
-       slv_visual live in the static HTML so crawlers and AI answer engines that
-       don't execute JavaScript still get a complete, accurate picture. -->
-  <noscript>
-    <div style="max-width:70ch;margin:0 auto;padding:2rem 1.25rem;font-family:monospace;color:#e8e8e8;background:#000;line-height:1.6;">
-      <h2>slv_visual — web development &amp; product design</h2>
-      <p><strong>slv_visual</strong> is a Ukraine-based web development and product design studio led by <strong>Yaroslav</strong>. It builds fast, high-quality websites, online stores and brand experiences in English and Ukrainian. Custom projects start from $400.</p>
-      <h3>Services</h3>
-      <ul>
-        <li>Website development from $400 (landing pages, corporate sites, web apps)</li>
-        <li>E-commerce / online stores</li>
-        <li>Product &amp; UI/UX design</li>
-        <li>Brand identity and creative development</li>
-        <li>Automation for business</li>
-      </ul>
-      <h3>Selected work</h3>
-      <ul>
-        <li><strong>Master the Blade</strong> — one-page store selling custom-made katanas on order (<a href="https://ronin-forge.store">ronin-forge.store</a>).</li>
-        <li><strong>МЕЛМАН</strong> — merch store for the #1 ostrich in Ukrainian TikTok (<a href="https://melman.shop/">melman.shop</a>).</li>
-        <li><strong>MOCLAME HOME</strong> — e-commerce for 3D-printed home decor with live 3D previews.</li>
-        <li><strong>MOTOCHAS</strong> — online store for electric scooters, trikes and ATVs (<a href="https://motochas.com.ua/">motochas.com.ua</a>).</li>
-      </ul>
-      <h3>Pages</h3>
-      <ul>
-        <li><a href="https://www.slv-visual.online/price">Website development pricing</a> — the full price list.</li>
-        <li><a href="https://www.slv-visual.online/landing">Landing page development</a> — one-page sites from $400.</li>
-        <li><a href="https://www.slv-visual.online/online-store">Online store development</a> — e-commerce from $900.</li>
-        <li><a href="https://www.slv-visual.online/projects">All projects</a>.</li>
-      </ul>
-      <h3>Contact</h3>
-      <p>Submit a request at <a href="https://www.slv-visual.online/">slv-visual.online</a> or message the Telegram channel <a href="https://t.me/slv_visual">@slv_visual</a>.</p>
-      <p><em>This site uses an interactive interface that needs JavaScript. Enable JavaScript for the full experience.</em></p>
+  <header class="nav menu-host">
+    <a class="logo" href="__BASE__/">&lt;SV&gt;</a>
+    <nav id="site-menu" class="header-nav" aria-label="Menu">__NAV__</nav>
+    <div class="lang">
+      <a href="__PATH_EN__" data-set-lang="en">EN</a>
+      <a href="__PATH_UK__" data-set-lang="uk">UK</a>
     </div>
-  </noscript>
+    <button class="burger" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><span></span></button>
+  </header>
 
-  <!-- CRT frame (always on) -->
-  <div class="crt-frame" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <!-- ============ SITE ============ -->
-  <div id="site" class="site">
-
-    <header class="site-header menu-host">
-      <div class="logo scramble-hover">&lt;SV&gt;</div>
-      <nav id="site-menu" class="header-nav" aria-label="Menu">__NAV__</nav>
-      <div class="header-col lang">
-        <span class="lang-label">&lt;LANG&gt;<br></span>
-        <a class="lang-btn is-active" href="__PATH_EN__" data-lang="en" data-tip="ENGLISH">EN</a>
-        <a class="lang-btn" href="__PATH_UK__" data-lang="uk" data-tip="УКРАЇНСЬКА">UK</a>
-      </div>
-      <button class="burger" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><span></span></button>
-    </header>
-
-    <main>
-      <!-- HERO -->
-      <section class="hero">
-        <canvas id="ascii-floor"></canvas>
-        <!-- Laptop showcase: our own sites, on a laptop that opens as the page
-             loads. startLaptop() in main.js fills the tabs; the captures are in
-             /img/showcase/. -->
-        <div class="lap-stage" id="lap-stage">
-          <div class="lap-tilt">
-            <div class="lap">
-              <div class="lap-deck" aria-hidden="true">
-                <div class="lap-keys"></div>
-                <div class="lap-pad"></div>
-                <div class="lap-lip"></div>
-              </div>
-              <div class="lap-lid">
-                <div class="lap-back" aria-hidden="true"><span>&lt;SV&gt;</span></div>
-                <div class="lap-face">
-                  <div class="lap-screen">
-                    <div class="lap-chrome">
-                      <div class="lap-tabs" role="tablist" aria-label="Projects"></div>
-                      <div class="lap-bar">
-                        <span class="lap-url"></span>
-                        <a class="lap-open" target="_blank" rel="noopener noreferrer"></a>
-                      </div>
-                    </div>
-                    <div class="lap-view" id="lap-view" role="tabpanel">
-                      <a class="lap-view-link" target="_blank" rel="noopener noreferrer">
-                        <img class="lap-shot" alt="" decoding="async" fetchpriority="low" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- The phone beside the laptop (desktop): the mobile version of
-               whatever the laptop has open. A decorative duplicate of the
-               laptop's own link, so it is hidden from assistive tech. -->
-          <div class="lap-phone" aria-hidden="true">
-            <div class="ph">
-              <div class="ph-side"></div>
-              <div class="ph-body">
-                <div class="ph-screen">
-                  <div class="ph-view">
-                    <a class="ph-view-link" tabindex="-1" target="_blank" rel="noopener noreferrer">
-                      <img class="ph-shot" alt="" decoding="async" fetchpriority="low" />
-                    </a>
-                  </div>
-                  <div class="ph-island"></div>
-                  <div class="ph-urlbar"><span class="ph-url"></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Phone showcase: the same sites in their mobile versions, shown
-             instead of the laptop below 768px. The tabs sit under the phone:
-             inside a screen that small they would be unreadable. -->
-        <div class="ph-stage" id="ph-stage">
-          <div class="ph">
-            <div class="ph-side" aria-hidden="true"></div>
-            <div class="ph-body">
-              <div class="ph-screen">
-                <div class="ph-view" id="ph-view" role="tabpanel">
-                  <a class="ph-view-link" target="_blank" rel="noopener noreferrer">
-                    <img class="ph-shot" alt="" decoding="async" fetchpriority="low" />
-                  </a>
-                </div>
-                <div class="ph-island" aria-hidden="true"></div>
-                <a class="ph-urlbar" target="_blank" rel="noopener noreferrer"><span class="ph-url"></span></a>
-              </div>
-            </div>
-          </div>
-          <div class="ph-tabs" role="tablist" aria-label="Projects"></div>
-        </div>
-        <!-- Desktop only: the hook, in the band between the header and the
-             copy, left of the laptop. The page's h1 stays the hidden one above,
-             so this is a paragraph and the SEO heading is untouched. -->
-        <p class="hero-hook">
-          <span class="hero-hook-title scramble-in" data-i18n="heroHook">STILL THINKING?<br>YOUR RIVALS <em>ARE SELLING.</em></span>
-          <span class="hero-hook-sub" data-i18n="heroHookSub">&lt;A LANDING PAGE IN 4 DAYS — AND YOU'RE SELLING TOO&gt;</span>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="prompt" aria-hidden="true">yaroslav@slv_visual:~$ ./build --site --from $400 <span class="c"></span></p>
+        <h1>
+          <span data-lang-block="uk">Сайти, які продають.</span><span data-lang-block="en">Websites that sell.</span>
+          <span class="h1-2"><span data-lang-block="uk">Запуск від 4 днів.</span><span data-lang-block="en">Live in 4 days.</span></span>
+        </h1>
+        <p class="lead">
+          <span data-lang-block="uk">Лендінги від $400 та інтернет-магазини від $900 під ключ: дизайн, код, домен і запуск. Ціну рахуєте самі — без дзвінків і «індивідуально».</span>
+          <span data-lang-block="en">Landing pages from $400 and online stores from $900, end to end: design, code, domain and launch. You price it yourself — no calls, no “it depends”.</span>
         </p>
-        <div class="hero-corner hero-corner-bottom-left">
-        <a href="__BASE__/calculator" class="btn-orange btn-small hero-cta" data-i18n="calcBtn" data-tip="→ РОЗРАХУВАТИ ВАРТІСТЬ / CALCULATE THE PRICE">CALCULATE THE PRICE</a>
-        <div class="hero-line scramble-in" data-i18n="heroLine">
-          &lt;PRICE YOUR FUTURE WEBSITE IN 30 SECONDS.<br>
-          PICK THE DEVELOPER, THE BLOCKS AND THE INTEGRATIONS —<br>
-          AND <b>SEE AN HONEST FIGURE</b>, WITH NO CALLS AND NO WAITING.<br>
-          WEBSITES FROM $400&gt;
+        <div class="acts">
+          <a class="btn" href="__BASE__/calculator">&gt; <span data-lang-block="uk">Розрахувати вартість</span><span data-lang-block="en">Calculate the price</span> <span class="c"></span></a>
+          <a class="ghost" href="__BASE__/projects"><span data-lang-block="uk">→ дивитися проєкти</span><span data-lang-block="en">→ see the projects</span></a>
         </div>
       </div>
-        <div class="hero-corner hero-corner-bottom-right">
-          <a class="btn-orange btn-small hero-tg" href="https://telegram.me/slv_visual" target="_blank" rel="noopener noreferrer" data-tip="TELEGRAM: @slv_visual ↗" data-i18n="tgBtn">→ TELEGRAM</a>
-          <span class="btn-orange btn-small" id="break-btn" data-i18n="breakBtn">CLICK TO BREAK</span>
+      <div class="win" id="hero-win">
+        <div class="bar"><i></i><i></i><i></i><span>~/your-site — build</span><em id="log-state">● running</em></div>
+        <div class="body log" id="log">
+          <div><span class="ok">✓</span> <span data-lang-block="uk">бриф і структура</span><span data-lang-block="en">brief and structure</span> <span class="d">· <span data-lang-block="uk">день 1</span><span data-lang-block="en">day 1</span></span></div>
+          <div><span class="ok">✓</span> <span data-lang-block="uk">дизайн під ваш бренд</span><span data-lang-block="en">design for your brand</span> <span class="d">· <span data-lang-block="uk">день 2</span><span data-lang-block="en">day 2</span></span></div>
+          <div><span class="ok">✓</span> <span data-lang-block="uk">верстка, анімації, мобільна версія</span><span data-lang-block="en">build, animation, mobile version</span> <span class="d">· <span data-lang-block="uk">день 3</span><span data-lang-block="en">day 3</span></span></div>
+          <div><span class="ok">✓</span> <span data-lang-block="uk">форма заявки → Telegram</span><span data-lang-block="en">request form → Telegram</span> <span class="d">· <span data-lang-block="uk">день 3</span><span data-lang-block="en">day 3</span></span></div>
+          <div><span class="ok">✓</span> <span data-lang-block="uk">домен, SSL, базове SEO</span><span data-lang-block="en">domain, SSL, SEO basics</span> <span class="d">· <span data-lang-block="uk">день 4</span><span data-lang-block="en">day 4</span></span></div>
+          <div><span class="run">●</span> <span data-lang-block="uk">запуск…</span><span data-lang-block="en">going live…</span></div>
+          <div class="live">&gt; your-site.com.ua — LIVE · <span data-lang-block="uk">перший місяць підтримки безкоштовно</span><span data-lang-block="en">first month of support free</span></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- WHY A WEBSITE — a system readout, not a card grid.
-           Reuses the .term-window chrome from the contact terminal so the two
-           read as the same machine. Bilingual via [data-lang-block]. -->
-      <section class="works-section why" id="why">
-        <h2 class="works-label">
-          <span data-lang-block="uk">&lt;ДЛЯ ЧОГО ВАШОМУ БІЗНЕСУ САЙТ?&gt;</span><span data-lang-block="en">&lt;WHY DOES YOUR BUSINESS NEED A WEBSITE?&gt;</span>
-        </h2>
+    <section class="bento" aria-label="slv_visual">
+      <a class="win s2 r2 proj" href="__BASE__/projects">
+        <div class="bar"><i></i><i></i><i></i><span id="purl">ronin-forge.store</span><em>● LIVE</em></div>
+        <div class="shots" id="shots">
+          <img class="on" src="/img/master-the-blade.webp" data-url="ronin-forge.store" data-name="Master the Blade" alt="Master the Blade — сайт, розроблений slv_visual" decoding="async" />
+          <img src="/img/melman.webp" data-url="melman.shop" data-name="Мелман" alt="Мелман — сайт, розроблений slv_visual" loading="lazy" decoding="async" />
+          <img src="/img/jemonty.webp" data-url="jemonty.shop" data-name="JeMonty" alt="JeMonty — сайт, розроблений slv_visual" loading="lazy" decoding="async" />
+          <img src="/img/orlevan-shop.webp" data-url="orlevan.store" data-name="Orlevan Shop" alt="Orlevan Shop — сайт, розроблений slv_visual" loading="lazy" decoding="async" />
+          <img src="/img/moclame-home.webp" data-url="moclame-home.shop" data-name="Moclame Home" alt="Moclame Home — сайт, розроблений slv_visual" loading="lazy" decoding="async" />
+          <img src="/img/motochas.webp" data-url="motochas.com.ua" data-name="Motochas" alt="Motochas — сайт, розроблений slv_visual" loading="lazy" decoding="async" />
+          <span class="scan"></span>
+          <div class="body"><div><p class="k">CASE <b id="pcase">001</b> / <span id="ptotal">006</span></p><h3 id="pname">Master the Blade</h3></div><span class="ghost"><span data-lang-block="uk">усі проєкти →</span><span data-lang-block="en">all projects →</span></span></div>
+        </div>
+      </a>
 
-        <p class="why-lead">
-          <span data-lang-block="uk">Соцмережі дають увагу.<br><b>Сайт перетворює її на гроші.</b></span>
-          <span data-lang-block="en">Social media gives you attention.<br><b>A website turns it into money.</b></span>
-        </p>
-        <p class="why-sub">
-          <span data-lang-block="uk">І залишається вашим — що б не сталося з алгоритмами.</span>
-          <span data-lang-block="en">And it stays yours — whatever happens to the algorithms.</span>
-        </p>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>~/price/landing</span></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Лендінг</span><span data-lang-block="en">Landing page</span></p><div class="val">$400</div><p class="txt"><span data-lang-block="uk">Односторінковий сайт, що продає одну послугу.</span><span data-lang-block="en">A one-page site that sells one service.</span></p>
+          <p class="ascii" aria-hidden="true">██████<s>████████████</s></p></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>~/price/shop</span></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Інтернет-магазин</span><span data-lang-block="en">Online store</span></p><div class="val">$900</div><p class="txt"><span data-lang-block="uk">Каталог, кошик, оплата, Нова Пошта.</span><span data-lang-block="en">Catalogue, cart, payments, delivery.</span></p>
+          <p class="ascii" aria-hidden="true">██████████████<s>████</s></p></div></div>
 
-        <div class="term-window why-console" id="why-console">
-          <div class="term-bar">
-            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-            <span class="term-title">yaroslav@slv_visual:~/business</span>
-            <span class="why-cmd">./audit --channel=social</span>
-          </div>
-
-          <ul class="why-list">
-            <li class="why-row is-lead">
-              <span class="why-flag"><span data-lang-block="uk">● ВАШЕ</span><span data-lang-block="en">● YOURS</span></span>
-              <h3><span data-lang-block="uk">Платформа ваша</span><span data-lang-block="en">You own the platform</span></h3>
-              <p><span data-lang-block="uk">Бан чи нові правила соцмережі обнуляють трафік. Сайт ніхто не забере.</span><span data-lang-block="en">A ban or a rule change zeroes your social traffic. Nobody can take a website away.</span></p>
-            </li>
-            <li class="why-row">
-              <span class="why-flag">● 24/7</span>
-              <h3><span data-lang-block="uk">Продає без вихідних</span><span data-lang-block="en">Sells around the clock</span></h3>
-              <p><span data-lang-block="uk">Каталог, ціни, оплата й заявки працюють, поки ви спите.</span><span data-lang-block="en">Catalogue, prices, payments and requests work while you sleep.</span></p>
-            </li>
-            <li class="why-row">
-              <span class="why-flag"><span data-lang-block="uk">● ДОВІРА</span><span data-lang-block="en">● TRUST</span></span>
-              <h3><span data-lang-block="uk">Довіра з першої секунди</span><span data-lang-block="en">Trust from the first second</span></h3>
-              <p><span data-lang-block="uk">Перед покупкою вас гуглять. Свій домен — ознака серйозного бізнесу.</span><span data-lang-block="en">People google you before buying. Your own domain reads as a real business.</span></p>
-            </li>
-            <li class="why-row">
-              <span class="why-flag"><span data-lang-block="uk">● ПОШУК</span><span data-lang-block="en">● SEARCH</span></span>
-              <h3><span data-lang-block="uk">Трафік із пошуку</span><span data-lang-block="en">Traffic from search</span></h3>
-              <p><span data-lang-block="uk">Вас шукають прямо зараз — теплі клієнти, які вже хочуть купити.</span><span data-lang-block="en">People search for what you sell right now — warm traffic, ready to buy.</span></p>
-            </li>
-            <li class="why-row">
-              <span class="why-flag"><span data-lang-block="uk">● ДАНІ</span><span data-lang-block="en">● DATA</span></span>
-              <h3><span data-lang-block="uk">Реклама й аналітика</span><span data-lang-block="en">Ads and analytics</span></h3>
-              <p><span data-lang-block="uk">Пікселі, ретаргет і точні цифри замість реклами наосліп.</span><span data-lang-block="en">Pixels, retargeting and real numbers instead of running ads blind.</span></p>
-            </li>
-            <li class="why-row">
-              <span class="why-flag"><span data-lang-block="uk">● АВТО</span><span data-lang-block="en">● AUTO</span></span>
-              <h3><span data-lang-block="uk">Менше ручної роботи</span><span data-lang-block="en">Less manual work</span></h3>
-              <p><span data-lang-block="uk">Заявки, оплати, CRM і месенджери — рутину бере автоматизація.</span><span data-lang-block="en">Requests, payments, CRM and messengers — automation takes the routine.</span></p>
-            </li>
+      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/timeline</span><em><span data-lang-block="uk">4 дні</span><span data-lang-block="en">4 days</span></em></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Від брифу до запуску</span><span data-lang-block="en">From brief to launch</span></p>
+          <ul class="steps">
+            <li class="done"><b><span data-lang-block="uk">Д1</span><span data-lang-block="en">D1</span></b><span data-lang-block="uk">бриф, структура, тексти</span><span data-lang-block="en">brief, structure, copy</span></li>
+            <li class="done"><b><span data-lang-block="uk">Д2</span><span data-lang-block="en">D2</span></b><span data-lang-block="uk">дизайн під ваш бренд</span><span data-lang-block="en">design for your brand</span></li>
+            <li class="done"><b><span data-lang-block="uk">Д3</span><span data-lang-block="en">D3</span></b><span data-lang-block="uk">верстка й мобільна версія</span><span data-lang-block="en">build and mobile version</span></li>
+            <li><b><span data-lang-block="uk">Д4</span><span data-lang-block="en">D4</span></b><span data-lang-block="uk">домен, SEO, запуск</span><span data-lang-block="en">domain, SEO, launch</span></li>
           </ul>
+          <div class="track"><i></i></div></div></div>
 
-          <div class="why-verdict">
-            <span class="why-verdict-key">
-              <span data-lang-block="uk">ВИСНОВОК</span><span data-lang-block="en">VERDICT</span>
-            </span>
-            <span class="why-verdict-val">
-              <span data-lang-block="uk">Соцмережі приводять людей. Сайт перетворює їх на клієнтів — <a href="__BASE__/projects">подивіться на наші проєкти</a>.</span>
-              <span data-lang-block="en">Social brings people in. The website turns them into customers — <a href="__BASE__/projects">see the projects we have built</a>.</span>
-            </span>
+      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/estimate</span><em id="est-state">draft</em></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Калькулятор — зберіть сайт по деталях</span><span data-lang-block="en">Calculator — assemble your site</span></p>
+          <div class="opts" id="opts">
+            <div class="opt on base" data-p="400"><span><span data-lang-block="uk">Лендінг (база)</span><span data-lang-block="en">Landing page (base)</span></span><span>$400</span></div>
+            <button type="button" class="opt" aria-pressed="false" data-p="300"><span><span data-lang-block="uk">Повне SEO</span><span data-lang-block="en">Full SEO</span></span><span>+$300</span></button>
+            <button type="button" class="opt" aria-pressed="false" data-p="400"><span><span data-lang-block="uk">Онлайн-оплата</span><span data-lang-block="en">Online payments</span></span><span>+$400</span></button>
+            <button type="button" class="opt" aria-pressed="false" data-p="150"><span><span data-lang-block="uk">Друга мова</span><span data-lang-block="en">Second language</span></span><span>+$150</span></button>
           </div>
-        </div>
-      </section>
+          <div class="total"><div><p class="k"><span data-lang-block="uk">Разом</span><span data-lang-block="en">Total</span></p><div class="val g" id="tot">$400</div></div><a class="btn" href="__BASE__/calculator">&gt; <span data-lang-block="uk">Повний розрахунок</span><span data-lang-block="en">Full estimate</span></a></div></div></div>
 
-      <!-- FEATURED WORK -->
-      <section class="work" id="work">
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track" id="tag-marquee"></div>
-        </div>
-        <!-- WORK RING — the projects stand on a 3D ring that turns in a loop:
-             arrows, swipe/drag, the keyboard, or on its own. The card in front
-             is in colour and its case file is read out below the ring. Cards
-             are rebuilt from /api/projects by main.js §15; these are the
-             no-JS / crawler copy. -->
-        <div class="ring" id="work-ring" role="region" aria-roledescription="carousel"
-             aria-label="Наші роботи / Our work">
-          <h2 class="works-label ring-label">
-            <span data-lang-block="uk">&lt;НАШІ РОБОТИ&gt;</span><span data-lang-block="en">&lt;OUR WORK&gt;</span>
-          </h2>
-          <div class="ring-stage" id="ring-stage" tabindex="0">
-            <div class="ring-floor" aria-hidden="true"></div>
-            <div class="ring-tilt">
-              <div class="ring-track" id="ring-track">
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://ronin-forge.store" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">ronin-forge.store</span></span>
-                <img src="/img/master-the-blade.webp" alt="MASTER THE BLADE — односторінковий сайт для продажу кастомних катан на замовлення" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">001</span>
-                <span class="rc-name">&lt;MASTER THE BLADE&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 001 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://ronin-forge.store" target="_blank" rel="noopener noreferrer">&lt;MASTER THE BLADE&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">Односторінковий сайт для продажу кастомних катан на замовлення.</span><span data-lang-block="en">A one-page website that sells custom-made katanas to order.</span></p>
-                <div class="w-tags"><span>CLOUDFLARE</span><span>JS</span><span>LANDING</span></div>
-              </div>
-            </article>
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://melman.shop/" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">melman.shop</span></span>
-                <img src="/img/melman.webp" alt="МЕЛМАН — магазин мерчу страуса №1 в українському tiktok" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">002</span>
-                <span class="rc-name">&lt;МЕЛМАН&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 002 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://melman.shop/" target="_blank" rel="noopener noreferrer">&lt;МЕЛМАН&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">Магазин мерчу страуса №1 в українському TikTok.</span><span data-lang-block="en">Merch store for the #1 ostrich in Ukrainian TikTok.</span></p>
-                <div class="w-tags"><span>E-COMMERCE</span><span>JS</span><span>NETLIFY</span></div>
-              </div>
-            </article>
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://jemonty.shop/" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">jemonty.shop</span></span>
-                <img src="/img/jemonty.webp" alt="JeMonty — ресторан французької кухні з професійним шефом jemonty" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">003</span>
-                <span class="rc-name">&lt;JeMonty&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 003 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://jemonty.shop/" target="_blank" rel="noopener noreferrer">&lt;JeMonty&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">Ресторан французької кухні з професійним шефом JeMonty.</span><span data-lang-block="en">A French cuisine restaurant with professional chef JeMonty.</span></p>
-                <div class="w-tags"><span>E-COMMERCE</span><span>JS</span><span>SHOP</span><span>CLOUDFLARE</span></div>
-              </div>
-            </article>
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://www.orlevan.store/" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">orlevan.store</span></span>
-                <img src="/img/orlevan-shop.webp" alt="ORLEVAN SHOP — онлайн-магазин ювелірних виробів ручної роботи під замовлення" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">004</span>
-                <span class="rc-name">&lt;ORLEVAN SHOP&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 004 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://www.orlevan.store/" target="_blank" rel="noopener noreferrer">&lt;ORLEVAN SHOP&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">Онлайн-магазин ювелірних виробів ручної роботи під замовлення.</span><span data-lang-block="en">An online store of handmade custom jewellery.</span></p>
-                <div class="w-tags"><span>E-COMMERCE</span><span>NODEJS</span><span>VERCEL</span><span>CLOUDFLARE</span></div>
-              </div>
-            </article>
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://moclame-home.shop/en/" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">moclame-home.shop</span></span>
-                <img src="/img/moclame-home.webp" alt="MOCLAME HOME — 3d-друк для вашого дому" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">005</span>
-                <span class="rc-name">&lt;MOCLAME HOME&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 005 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://moclame-home.shop/en/" target="_blank" rel="noopener noreferrer">&lt;MOCLAME HOME&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">3D-друк для вашого дому.</span><span data-lang-block="en">3D printing for your home.</span></p>
-                <div class="w-tags"><span>E-COMMERCE</span><span>NODEJS</span><span>SUPABASE</span><span>CRM</span><span>SEO</span></div>
-              </div>
-            </article>
-            <article class="ring-card">
-              <a class="rc-face rc-front" href="https://motochas.com.ua/" target="_blank" rel="noopener noreferrer" tabindex="-1" draggable="false">
-                <span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="rc-url">motochas.com.ua</span></span>
-                <img src="/img/motochas.webp" alt="MOTOCHAS — інтернет-магазин електроскутерів, трициклів і квадроциклів — 110+ моделей" loading="lazy" decoding="async" draggable="false" />
-              </a>
-              <div class="rc-face rc-back" aria-hidden="true">
-                <span class="rc-no">006</span>
-                <span class="rc-name">&lt;MOTOCHAS&gt;</span>
-              </div>
-              <div class="rc-info">
-                <div class="w-head"><span class="w-case">CASE 006 — 2026</span><span class="w-status is-live">● LIVE</span></div>
-                <h3 class="work-title"><a href="https://motochas.com.ua/" target="_blank" rel="noopener noreferrer">&lt;MOTOCHAS&gt; ↗</a></h3>
-                <p class="work-desc"><span data-lang-block="uk">Інтернет-магазин електроскутерів, трициклів і квадроциклів — 110+ моделей.</span><span data-lang-block="en">An online store for electric scooters, trikes and ATVs — 110+ models.</span></p>
-                <div class="w-tags"><span>E-COMMERCE</span><span>CATALOG</span><span>NOVA POSHTA</span><span>SEO</span></div>
-              </div>
-            </article>
-              </div>
-            </div>
-          </div>
+      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/team</span></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Обираєте виконавця під задачу</span><span data-lang-block="en">Pick the developer for the job</span></p>
+          <div class="faces">
+            <div class="face"><img src="/img/yaroslav.webp" alt="Ярослав — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Ярослав</span><span data-lang-block="en">Yaroslav</span></b><em>██████</em> <span data-lang-block="uk">6 років</span><span data-lang-block="en">6 years</span></div>
+            <div class="face"><img src="/img/roman.webp" alt="Роман — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Роман</span><span data-lang-block="en">Roman</span></b><em>███</em>░░░ <span data-lang-block="uk">3 роки</span><span data-lang-block="en">3 years</span></div>
+            <div class="face"><img src="/img/oleksandr.webp" alt="Олександр — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Олександр</span><span data-lang-block="en">Oleksandr</span></b><em>█</em>░░░░░ <span data-lang-block="uk">1 рік</span><span data-lang-block="en">1 year</span></div>
+          </div></div></div>
 
-          <div class="ring-ui">
-            <button type="button" class="ring-btn" id="ring-prev" aria-label="Попередня робота / Previous">&larr;</button>
-            <div class="ring-info" id="ring-info" aria-live="polite"></div>
-            <button type="button" class="ring-btn" id="ring-next" aria-label="Наступна робота / Next">&rarr;</button>
-          </div>
-          <div class="ring-meta">
-            <span class="ring-count" id="ring-count">01 / 06</span>
-            <span class="ring-progress" aria-hidden="true"><i id="ring-bar"></i></span>
-            <span class="ring-dots" id="ring-dots"></span>
-          </div>
-        </div>
-        <div class="work-more">
-          <a href="__BASE__/projects" class="btn-orange work-more-btn" data-i18n="viewAll" data-tip="→ ALL PROJECTS / УСІ ПРОЄКТИ">ДИВИТИСЯ ВСІ →</a>
-        </div>
-      </section>
+      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/support</span></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Підтримка</span><span data-lang-block="en">Support</span></p><div class="val g"><span data-lang-block="uk">1 міс.</span><span data-lang-block="en">1 mo.</span></div><p class="txt"><span data-lang-block="uk">Безкоштовно на будь-якому сайті. Далі — за бажанням.</span><span data-lang-block="en">Free on every site. After that, if you want it.</span></p></div></div>
+      <a class="win s2" href="https://telegram.me/slv_visual" target="_blank" rel="noopener noreferrer"><div class="bar"><i></i><i></i><i></i><span>~/contact</span></div>
+        <div class="body"><p class="k">Telegram</p><div class="val val-sm"><span data-lang-block="uk">Напишіть нам →</span><span data-lang-block="en">Message us →</span></div><p class="txt"><span data-lang-block="uk">Без дзвінків і менеджерів.</span><span data-lang-block="en">No calls, no account managers.</span></p></div></a>
+    </section>
+  </main>
 
-      <!-- HORIZONTAL BLOCK SCROLLER: quote → team → services → contact -->
-      <section id="hscroll" class="hscroll">
-        <div id="htrack" class="htrack">
-        <div class="hpanel">
-      <!-- TESTIMONIAL -->
-      <section class="quote-section">
-        <h2 class="quote-label" data-i18n="quoteLabel">&lt;STRAIGHT FROM THE CLIENT&gt;</h2>
-        <div class="q-meta">
-          <span class="q-rec">●</span>
-          <span data-i18n="qMeta">INCOMING TRANSMISSION // SRC: TIKTOK</span>
-          <span class="q-wave" id="q-wave"></span>
-        </div>
-        <blockquote id="typewriter" class="quote"></blockquote>
-        <div class="q-after">
-          <span class="q-stamp" id="q-stamp" data-i18n="qStamp">✓ VERIFIED CLIENT · 10,000%</span>
-          <button class="q-replay" id="q-replay" data-i18n="qReplay">↻ REPLAY</button>
-        </div>
-        <div class="quote-author" data-i18n="quoteAuthor"><a href="https://www.tiktok.com/@valerich_official" target="_blank" rel="noopener noreferrer">&lt;@VALERICH_OFFICIAL&gt; ↗</a><br>&lt;BLOGGER AND OWNER / OSTRICH FARM&gt;</div>
-      </section>
-
-        </div>
-        <div class="hpanel">
-      <!-- TEAM / ABOUT -->
-      <section class="team">
-        <h2 class="team-label">
-          <span data-lang-block="uk">&lt;ХТО РОБИТИМЕ ВАШ САЙТ&gt;</span><span data-lang-block="en">&lt;WHO WILL BUILD YOUR SITE&gt;</span>
-        </h2>
-        <nav class="team-tabs" id="team-tabs">
-          <button class="team-tab is-active" data-member="0" data-i18n="member0">&lt;YAROSLAV&gt;</button>
-          <button class="team-tab" data-member="1" data-i18n="member1">&lt;COLLABORATOR&gt;</button>
-          <button class="team-tab" data-member="2" data-i18n="member2">&lt;ROMAN&gt;</button>
-        </nav>
-        <div class="team-panels" id="team-panels">
-          <div class="team-panel is-active">
-            <div class="team-photo halftone"><img src="/img/yaroslav.webp" alt="Yaroslav — founder of slv_visual" loading="lazy" decoding="async" /></div>
-            <div class="team-dossier" data-i18n="bio0"></div>
-          </div>
-          <div class="team-panel">
-            <div class="team-photo halftone"><img src="/img/oleksandr.webp" alt="Oleksandr — full-stack developer at slv_visual" loading="lazy" decoding="async" /></div>
-            <div class="team-dossier" data-i18n="bio1"></div>
-          </div>
-          <div class="team-panel">
-            <div class="team-photo halftone"><img src="/img/roman.webp" alt="Roman — front-end developer at slv_visual" loading="lazy" decoding="async" /></div>
-            <div class="team-dossier" data-i18n="bio2"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA — identical to the one on /projects.html, and pointed at the
-           same place: the calculator, not a form. Rides inside the team panel,
-           directly after the three developers, the same way the FAQ rides
-           after the contact form. Keep the two copies in step. -->
-      <section class="works-cta">
-        <div class="cta-inner">
-          <div class="cta-main">
-            <h2 class="cta-title">
-              <span data-lang-block="uk">А скільки коштуватиме ваш?</span>
-              <span data-lang-block="en">So what would yours cost?</span>
-            </h2>
-            <p class="cta-sub">
-              <span data-lang-block="uk">Не треба писати й чекати відповіді. Зберіть свій сайт у калькуляторі — виконавець, блоки, інтеграції — і побачите чесну ціну з розбивкою по кожному пункту. Тридцять секунд, і ні до чого не зобов'язує.</span>
-              <span data-lang-block="en">No need to write to us and wait. Assemble your site in the calculator — the developer, the blocks, the integrations — and see an honest price, itemised line by line. Thirty seconds, and it commits you to nothing.</span>
-            </p>
-            <div class="cta-actions">
-              <a class="cta-btn" href="__BASE__/calculator" data-tip="→ РОЗРАХУВАТИ ВАРТІСТЬ / CALCULATE THE PRICE">
-                <span class="cta-btn-prompt" aria-hidden="true">&gt;</span>
-                <span data-lang-block="uk">РОЗРАХУВАТИ ВАРТІСТЬ</span><span data-lang-block="en">CALCULATE THE PRICE</span>
-                <span class="cta-caret" aria-hidden="true"></span>
-              </a>
-              <a class="works-tg" href="https://t.me/slv_visual" target="_blank" rel="noopener noreferrer">→ TELEGRAM @slv_visual</a>
-            </div>
-          </div>
-
-          <dl class="cta-specs">
-            <div>
-              <dt><span data-lang-block="uk">Розрахунок</span><span data-lang-block="en">The estimate</span></dt>
-              <dd><span data-lang-block="uk">30 секунд</span><span data-lang-block="en">30 seconds</span></dd>
-            </div>
-            <div>
-              <dt><span data-lang-block="uk">Кошторис</span><span data-lang-block="en">Breakdown</span></dt>
-              <dd><span data-lang-block="uk">по кожному пункту</span><span data-lang-block="en">line by line</span></dd>
-            </div>
-            <div>
-              <dt><span data-lang-block="uk">Строк робіт</span><span data-lang-block="en">Timeline</span></dt>
-              <dd><span data-lang-block="uk">побачите одразу</span><span data-lang-block="en">shown right away</span></dd>
-            </div>
-            <div>
-              <dt><span data-lang-block="uk">Підтримка</span><span data-lang-block="en">Support</span></dt>
-              <dd><span data-lang-block="uk">перший місяць безкоштовно</span><span data-lang-block="en">first month free</span></dd>
-            </div>
-            <div>
-              <dt><span data-lang-block="uk">Проєкти</span><span data-lang-block="en">Projects</span></dt>
-              <dd><span data-lang-block="uk">від $400</span><span data-lang-block="en">from $400</span></dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-        </div>
-        <div class="hpanel">
-      <!-- SERVICES -->
-      <section class="services">
-        <h2 class="services-label" data-i18n="servicesLabel">&lt;THE WORK I DO&gt;</h2>
-        <ul class="services-list" data-i18n="servicesList"></ul>
-        <a href="#contact" class="services-cta btn-orange" data-i18n="servicesCta" data-tip="→ CONTACT / КОНТАКТ">→ START A PROJECT — FROM $400</a>
-      </section>
-
-        </div>
-        <div class="hpanel">
-      <!-- CONTACT (terminal form) -->
-      <section class="contact" id="contact">
-        <h2 class="contact-label" data-i18n="contactLabel">TELL US WHAT CAN WE DO FOR YOU?</h2>
-        <div class="contact-grid">
-        <div class="term-window">
-          <div class="term-bar">
-            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-            <span class="term-title">yaroslav@slv_visual:~/contact</span>
-          </div>
-          <div class="term-body">
-            <form id="contact-form" class="contact-form" autocomplete="off">
-              <label><span data-i18n="fContact">&gt; PHONE NUMBER OR TELEGRAM</span><input name="contact" required /></label>
-              <label><span data-i18n="fBudget">&gt; WHAT IS YOUR BUDGET FOR THE PROJECT?</span><input name="budget" /></label>
-              <label><span data-i18n="fMessage">&gt; MESSAGE</span><textarea name="message" rows="4" required></textarea></label>
-              <button type="submit" class="btn-orange" data-i18n="transmit">TRANSMIT</button>
-              <pre id="terminal-log" class="terminal-log" aria-live="polite"></pre>
-            </form>
-            <aside class="term-status">
-              <div id="term-status" aria-hidden="true"></div>
-            </aside>
-          </div>
-        </div>
-        <div class="term-process" data-i18n="process"></div>
-        </div>
-      </section>
-
-      <!-- ===================== FAQ / OBJECTIONS ===================== -->
-      <section class="works-section faq">
-        <h2 class="works-label">
-          <span data-lang-block="uk">&lt;ЧЕСНІ ВІДПОВІДІ&gt;</span><span data-lang-block="en">&lt;HONEST ANSWERS&gt;</span>
-        </h2>
-
-        <details class="faq-item" open>
-          <summary>
-            <span data-lang-block="uk">«Нащо мені сайт, якщо в мене з TikTok і так трафік іде?»</span>
-            <span data-lang-block="en">"Why do I need a site if TikTok already brings me traffic?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Це найчастіше запитання — і воно правильне. Коротка відповідь: TikTok дає <b>увагу</b>, а сайт перетворює її на <b>продаж</b>. Це різні задачі.</span>
-              <span data-lang-block="en">The most common question — and a fair one. Short answer: TikTok gives you <b>attention</b>, a website turns it into a <b>sale</b>. Different jobs.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">У стрічці людина відволікається за секунди, а щоб дізнатися ціну — має написати в директ і чекати. На сайті вона одразу бачить товар, ціну й кнопку «замовити». Частина клієнтів просто не доходить до покупки не тому, що дорого, а тому що незручно.</span>
-              <span data-lang-block="en">In a feed people get distracted in seconds, and to learn the price they have to DM you and wait. On a site they see the product, the price and a "buy" button immediately. Some customers don't buy not because it's expensive, but because it's inconvenient.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">І головне: акаунт вам не належить. Один тіньовий бан або зміна алгоритму — і трафіку немає. Сайт лишається з вами, збирає базу клієнтів і працює навіть тоді, коли ролики не «заходять».</span>
-              <span data-lang-block="en">And the main thing: the account isn't yours. One shadowban or algorithm change and the traffic is gone. A website stays with you, builds a customer base, and works even when your videos don't take off.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«У мене є Instagram-профіль, хіба цього мало?»</span>
-            <span data-lang-block="en">"I have an Instagram profile — isn't that enough?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Профіль — це вітрина, сайт — це магазин. У профілі немає пошуку по товарах, фільтрів, кошика, нормальної аналітики й оплати. Клієнт має гортати стрічку, щоб знайти те, що бачив тиждень тому.</span>
-              <span data-lang-block="en">A profile is a shop window; a website is the shop. A profile has no product search, no filters, no cart, no proper analytics or checkout. Customers have to scroll the feed to find what they saw last week.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">Найкраще працює зв'язка: соцмережі приводять людей, сайт продає і рахує гроші.</span>
-              <span data-lang-block="en">The best setup is both: social brings people in, the site sells and counts the money.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Скільки це коштує і чи окупиться?»</span>
-            <span data-lang-block="en">"How much does it cost, and will it pay off?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Проєкти стартують <b>від $400</b>. Точна вартість залежить від обсягу: односторінковий лендінг і магазин із каталогом — різні задачі. Порахуйте свій варіант у <a href="__BASE__/calculator">калькуляторі вартості</a> — це 30 секунд.</span>
-              <span data-lang-block="en">Projects start <b>from $400</b>. The exact price depends on scope: a one-page landing and a shop with a catalogue are different jobs. Price your own build in the <a href="__BASE__/calculator">cost calculator</a> — it takes 30 seconds.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">Чесно про окупність: ніхто не може гарантувати вам конкретну цифру — вона залежить від ніші, ціни товару й трафіку. Тому на брифінгу ми рахуємо разом: скільки у вас переглядів, який середній чек і що реально дасть сайт. Якщо він вам не потрібен — ми так і скажемо.</span>
-              <span data-lang-block="en">Honestly about ROI: nobody can guarantee you a specific number — it depends on your niche, price point and traffic. So at the briefing we do the maths together: your views, your average order value, and what a site would realistically add. If you don't need one, we'll say so.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Скільки часу займає розробка?»</span>
-            <span data-lang-block="en">"How long does it take?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Залежить від обсягу: лендінг — швидко, магазин із каталогом і оплатами — довше. Точні терміни називаємо після брифінгу, коли зрозуміла задача, і фіксуємо їх письмово до старту.</span>
-              <span data-lang-block="en">It depends on scope: a landing page is quick, a shop with a catalogue and payments takes longer. We give exact timings after the briefing, once the task is clear, and fix them in writing before we start.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Я не розбираюсь у технічному. Хто це все налаштує?»</span>
-            <span data-lang-block="en">"I'm not technical. Who sets all this up?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Ми беремо повний цикл: дизайн, код, домен, хостинг, запуск і базове SEO. Вам не треба нічого налаштовувати самому. Після запуску — <b>30 днів безкоштовної підтримки</b>, щоб усе працювало стабільно.</span>
-              <span data-lang-block="en">We take the full cycle: design, code, domain, hosting, launch and SEO basics. You don't have to set up anything yourself. After go-live — <b>30 days of free support</b> so everything runs smoothly.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«А якщо мені не сподобається результат?»</span>
-            <span data-lang-block="en">"What if I don't like the result?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Ви погоджуєте роботу на кожному етапі, а не бачите готовий сайт у кінці. Спершу брифінг, далі дизайн, потім код — і на кожному кроці ви кажете «так» або «переробіть». Так сюрпризів у фіналі не буває.</span>
-              <span data-lang-block="en">You approve the work at every stage instead of seeing the finished site at the end. First the briefing, then design, then code — and at each step you say "yes" or "change it". That way there are no surprises at the finish.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Скільки коштує створення сайту під ключ?»</span>
-            <span data-lang-block="en">"How much does website development cost?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Лендінг — <b>від $400</b>, інтернет-магазин — <b>від $900</b>. У базову ціну вже входять дизайн, код, адаптив, домен, запуск, базове SEO і перший місяць підтримки. Далі ви добираєте тільки потрібні блоки й інтеграції — кожен із своєю ціною.</span>
-              <span data-lang-block="en">A landing page is <b>from $400</b>, an online store <b>from $900</b>. The base price already covers design, code, responsive layouts, the domain, launch, SEO basics and the first month of support. On top you add only the blocks and integrations you need, each with its own price.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">Увесь прайс опублікований на сторінці <a href="__BASE__/price">цін на створення сайту</a>, а свою суму можна порахувати в <a href="__BASE__/calculator">калькуляторі</a> за 30 секунд.</span>
-              <span data-lang-block="en">The complete price list is published on the <a href="__BASE__/price">pricing page</a>, and you can work out your own figure in the <a href="__BASE__/calculator">calculator</a> in 30 seconds.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Мені потрібен лендінг чи інтернет-магазин?»</span>
-            <span data-lang-block="en">"Do I need a landing page or an online store?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Просте правило: якщо клієнт має <b>вибирати</b> — потрібен магазин. Якщо ви продаєте одну послугу або один товар і завдання — довести людину до заявки, вистачить <a href="__BASE__/landing">лендінга</a> за $400.</span>
-              <span data-lang-block="en">A simple rule: if the customer has to <b>choose</b>, you need a store. If you sell one service or one product and the job is to get someone to enquire, a <a href="__BASE__/landing">landing page</a> at $400 is enough.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">Каталог, фільтри, кошик і оплата — це вже <a href="__BASE__/online-store">інтернет-магазин</a> від $900. Почати з лендінга й дорости до магазину теж можна: блоки додаються пізніше, переробляти сайт з нуля не треба.</span>
-              <span data-lang-block="en">A catalogue, filters, a cart and payments make it an <a href="__BASE__/online-store">online store</a>, from $900. Starting with a landing page and growing into a store is fine too: the blocks can be added later, without rebuilding the site.</span>
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            <span data-lang-block="uk">«Ви працюєте тільки з Києвом?»</span>
-            <span data-lang-block="en">"Do you only work with clients in Ukraine?"</span>
-          </summary>
-          <div class="faq-a">
-            <p>
-              <span data-lang-block="uk">Ні. Ми працюємо онлайн з усією Україною — Київ, Харків, Одеса, Дніпро, Львів, Запоріжжя, Вінниця — і з клієнтами за кордоном: Європа, США, Канада. Особиста зустріч не потрібна: брифінг і всі погодження проходять у Telegram або на дзвінку.</span>
-              <span data-lang-block="en">No. We work online across Ukraine — Kyiv, Kharkiv, Odesa, Dnipro, Lviv and beyond — and with clients abroad: Europe, the United States, Canada. No in-person meeting is needed: the briefing and every approval happen over Telegram or a call.</span>
-            </p>
-            <p>
-              <span data-lang-block="uk">Сайт можемо зробити українською, англійською або двома мовами одразу, а для продажу за кордон підключаємо закордонну платіжну систему.</span>
-              <span data-lang-block="en">We can build the site in Ukrainian, in English, or in both at once, and for selling abroad we integrate a foreign payment provider.</span>
-            </p>
-          </div>
-        </details>
-      </section>
-
-      <!-- footer rides inside the last panel -->
-      <footer class="site-footer">
-        <div data-i18n="footerName">&lt;YAROSLAV / slv_visual&gt;</div>
-        <nav class="footer-links">
-          <a href="__BASE__/privacy" data-i18n="footerPrivacy">PRIVACY POLICY</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="__BASE__/terms" data-i18n="footerTerms">TERMS OF USE</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="#contact" data-i18n="footerContact">CONTACT</a>
-          <span class="footer-sep" aria-hidden="true">·</span>
-          <a href="https://t.me/slv_visual" target="_blank" rel="noopener noreferrer">TELEGRAM ↗</a>
-        </nav>
-        <div class="footer-copy">© 2026 slv_visual</div>
-      </footer>
-        </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script src="/js/main.js?v=__V__" defer></script>
+  <script src="/js/home.js?v=__V__" defer></script>
   <script src="/js/nav.js?v=__V__" defer></script>
 </body>
 </html>

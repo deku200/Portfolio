@@ -28,6 +28,51 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* "Terminal 2.0" (2026-11): mono stays the machine's voice — labels, prompts,
+   buttons, prices — while headlines move to Unbounded and running text to
+   Onest, so someone who is not a developer reads the page in one glance.
+   Both from @fontsource (SIL OFL), Cyrillic + Latin only, served from /fonts. */
+@font-face {
+  font-family: "Unbounded"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/unbounded-600-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Unbounded"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/unbounded-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Unbounded"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(/fonts/unbounded-800-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Unbounded"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url(/fonts/unbounded-800-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/onest-400-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/onest-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url(/fonts/onest-600-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url(/fonts/onest-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --accent: #e8231a;
   --green: #9dff9e;
@@ -35,6 +80,8 @@
   --fg: #e8e8e8;
   --dim: #8a8a8a;
   --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, "Courier New", monospace;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* accessible + SEO: content exposed to assistive tech and crawlers but not shown */
@@ -215,410 +262,6 @@ button { font-family: inherit; cursor: pointer; }
   .menu-host.is-menu-open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
   .burger:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
 }
-
-/* ============ hero ============ */
-/* Clipped, so nothing in the hero can cross the edge of the screen. The laptop
-   is a 3D object whose near edge is magnified by the perspective, and any
-   element that crosses the viewport widens the layout viewport on a phone —
-   which is precisely how the language switch ended up off-screen before. */
-.hero { position: relative; height: 100vh; overflow: hidden; overflow: clip; }
-
-/* ---- the laptop ----
-   Our own sites, on a laptop that opens as the page loads. Plain CSS 3D: no
-   library, nothing for the CSP to allow, and the tabs stay real DOM buttons
-   inside the transform, so they click and focus like any other.
-
-   Every measurement derives from --lw, the laptop's width, so the whole object
-   scales as one piece instead of being re-drawn per breakpoint. */
-/* The room is the band between the header and the copy in the bottom-left
-   corner, and the laptop has to fit it both ways. Seen from above it is about
-   0.9 of its width tall (lid plus deck) and about 1.25 of it wide (the deck's
-   near edge, magnified). So --lw is the smallest of: a comfortable maximum, a
-   share of the width, and what the height leaves once the header and the copy
-   have theirs. top then pins the lid just under the header, whatever the
-   screen height. svh, where supported, so a phone's URL bar does not count. */
-/* On a desktop it sits right of centre with the phone beside it, and is
-   big: 1.2x the size it had when only the copy's top edge could limit it. At
-   that size the deck reaches under the right-hand end of the copy — the copy
-   is lifted above it and shadowed so it still reads (see the min-width:1025px
-   block below). What bounds it now is the hero's own bottom: the deck, and
-   the phone standing level with it, end at least 24px above it
-   (84px + 0.862 lw <= 100vh - 24px). left keeps the laptop-and-phone pair
-   24px off the right edge: the pair reaches 0.68 lw right of the centre
-   (the phone starts at 0.96 lw and is 0.22 lw wide).
-   --lw lives on .hero so the desktop headline (.hero-hook) can size itself
-   to the room left of the laptop; .lap-stage inherits it. */
-.hero {
-  --lw: min(984px, 62.4vw, max(300px, calc(130.8vh - 342px)), calc(116vh - 125px));
-  --lw: min(984px, 62.4vw, max(300px, calc(130.8svh - 342px)), calc(116svh - 125px));
-}
-.lap-stage {
-  --lh: calc(var(--lw) * .64);
-  position: absolute; left: min(63%, calc(100% - 24px - var(--lw) * .68));
-  top: calc(87px + var(--lw) * .32); z-index: 2;
-  width: var(--lw); height: var(--lh);
-  transform: translate(-50%, -50%);
-  perspective: calc(var(--lw) * 3.4);
-  perspective-origin: 50% 15%;
-  font-size: calc(var(--lw) * .0175);
-}
-.lap-tilt { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s ease-out; }
-.lap {
-  position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d;
-  /* NEGATIVE on purpose. A positive rotateX sends the top away from you, which
-     lifts the deck's near edge and shows the keyboard from underneath. Tipping
-     the whole laptop toward you is what puts the camera above it. */
-  transform: rotateX(-15deg);
-  opacity: 0; translate: 0 22px;
-  transition: opacity .6s ease, translate 1s cubic-bezier(.2, .8, .2, 1);
-}
-.lap.is-on { opacity: 1; translate: 0 0; }
-
-/* Clicks have to reach the tabs through the 3D. The containers here are
-   invisible, but they are still boxes, and inside a 3D rendering context a
-   box is a plane. Once the lid leans back, its top strip — the tabs and the
-   open link — sits behind the plane of .lap, and that transparent container
-   took every click: on production not one tab could be pressed. So nothing in
-   the laptop takes the pointer except the parts that are meant to be. */
-.lap-stage, .lap-stage * { pointer-events: none; }
-.lap-tabs, .lap-tab, .lap-open, .lap-view, .lap-view-link { pointer-events: auto; }
-
-/* the deck lies flat, hinged to the lid's bottom edge and running toward you */
-.lap-deck {
-  position: absolute; left: -3%; right: -3%; top: 100%;
-  height: calc(var(--lw) * .52);
-  transform-origin: 50% 0; transform: rotateX(90deg);
-  transform-style: preserve-3d;
-  background: linear-gradient(180deg, #1b1b1b, #121212 75%);
-  border: 1px solid #262626;
-  border-radius: 3px 3px calc(var(--lw) * .03) calc(var(--lw) * .03);
-}
-.lap-keys {
-  position: absolute; left: 8%; right: 8%; top: 8%; height: 50%;
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(100% / 15 - 2px), #0a0a0a calc(100% / 15 - 2px) calc(100% / 15)),
-    repeating-linear-gradient(0deg, transparent 0 calc(100% / 6 - 2px), #0a0a0a calc(100% / 6 - 2px) calc(100% / 6)),
-    #202020;
-}
-.lap-pad {
-  position: absolute; left: 35%; right: 35%; top: 64%; height: 27%;
-  border: 1px solid #2c2c2c; border-radius: 4px; background: #161616;
-}
-/* the deck's front edge, hanging down from its near side: the thickness */
-.lap-lip {
-  position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--lw) * .02);
-  transform-origin: 50% 100%; transform: rotateX(-90deg);
-  background: #0c0c0c; border-radius: 0 0 6px 6px;
-}
-/* a soft shadow on the floor under it */
-.lap-deck::after {
-  content: ""; position: absolute; inset: 4% -6% -12%;
-  background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, .85), transparent 70%);
-  transform: translateZ(-4px); filter: blur(10px); pointer-events: none;
-}
-
-/* the lid: hinged on its bottom edge, folded shut on the deck until .is-open */
-.lap-lid {
-  position: absolute; inset: 0;
-  transform-origin: 50% 100%; transform-style: preserve-3d;
-  transform: rotateX(-88deg);
-  /* the overshoot in the curve is the lid's weight carrying it past upright */
-  transition: transform 1.5s cubic-bezier(.3, 1.25, .4, 1) .45s;
-}
-/* 20deg back from upright: about 110deg from the deck, how a laptop sits open */
-.lap.is-open .lap-lid { transform: rotateX(20deg); }
-.lap-face, .lap-back {
-  position: absolute; inset: 0;
-  border-radius: calc(var(--lw) * .018) calc(var(--lw) * .018) 3px 3px;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-}
-/* rotateX, not rotateY: seen from above with the lid shut, the mark reads
-   upright rather than upside down */
-.lap-back {
-  transform: rotateX(180deg);
-  background: linear-gradient(160deg, #1d1d1d, #0d0d0d 60%);
-  border: 1px solid #2a2a2a;
-  display: grid; place-items: center;
-  font-weight: 700; font-size: calc(var(--lw) * .07); letter-spacing: .06em; color: #303030;
-}
-.lap-face {
-  background: #0b0b0b; border: 1px solid #262626;
-  padding: calc(var(--lw) * .02);
-}
-
-/* the screen powers on once the lid is most of the way up */
-.lap-screen {
-  position: relative; width: 100%; height: 100%; overflow: hidden;
-  display: flex; flex-direction: column;
-  background: #000; border-radius: 3px;
-  opacity: 0; filter: brightness(2.6);
-  transition: opacity .35s ease 1.3s, filter .9s ease 1.3s;
-}
-.lap.is-open .lap-screen { opacity: 1; filter: brightness(1); }
-
-/* browser chrome: tabs, then the address bar */
-.lap-chrome { flex: none; background: #101010; border-bottom: 1px solid #1f1f1f; }
-.lap-tabs {
-  display: flex; gap: 1px; padding: .7em .8em 0;
-  overflow-x: auto; scrollbar-width: none;
-}
-.lap-tabs::-webkit-scrollbar { display: none; }
-.lap-tab {
-  flex: 0 1 auto; min-width: 0;
-  display: flex; align-items: center; gap: .55em;
-  padding: .6em 1em; border: 0; border-radius: .45em .45em 0 0;
-  background: transparent; color: #6a6a6a;
-  font: inherit; letter-spacing: .05em; white-space: nowrap; cursor: pointer;
-  transition: color .2s ease, background .2s ease;
-}
-.lap-tab:hover { color: #bdbdbd; }
-.lap-tab.is-active { background: #1b1b1b; color: var(--fg); }
-.lap-tab:focus-visible { outline: 1px solid var(--green); outline-offset: -1px; }
-.lap-tab-dot { flex: none; width: .55em; height: .55em; border-radius: 50%; background: #333; }
-.lap-tab.is-active .lap-tab-dot { background: var(--accent); }
-.lap-tab-name { overflow: hidden; text-overflow: ellipsis; }
-.lap-bar { display: flex; align-items: center; gap: .9em; padding: .55em 1em; background: #1b1b1b; }
-.lap-url {
-  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: .35em 1em; border-radius: 99px; background: #0d0d0d; color: #555;
-}
-.lap-url b { color: var(--green); font-weight: 400; }
-.lap-open { flex: none; color: #8a8a8a; text-decoration: none; letter-spacing: .06em; }
-.lap-open:hover { color: var(--fg); }
-
-/* the page itself: a full-length capture that scrolls like someone reading it */
-.lap-view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0d0d0d; }
-.lap-view-link { display: block; cursor: pointer; }
-.lap-shot { display: block; width: 100%; height: auto; will-change: transform; transition: opacity .25s ease; }
-.lap-shot.is-swapping { opacity: 0; }
-.lap-shot.is-scrolling {
-  animation: lap-scroll var(--dur, 12s) cubic-bezier(.45, .05, .55, .95) var(--delay, 1.6s) both;
-}
-/* From wherever the capture is to wherever it is going. A starting point other
-   than the top is what lets it pick up where someone left it after scrolling
-   it by hand. */
-@keyframes lap-scroll {
-  from { transform: translateY(var(--from, 0px)); }
-  to   { transform: translateY(var(--to, 0px)); }
-}
-
-@media (max-width: 1024px) {
-  .lap-stage {
-    --lw: min(520px, 60vw, max(260px, calc(104vh - 300px)));
-    --lw: min(520px, 60vw, max(260px, calc(104svh - 300px)));
-    /* centred again: at this width the copy runs underneath it */
-    left: 50%; top: calc(90px + var(--lw) * .32);
-  }
-}
-/* Desktop only. The laptop now reaches under the right-hand end of the copy,
-   so the copy sits above it and carries a shadow that keeps it legible over
-   the keyboard. The two quiet buttons move from the bottom-right corner into
-   a row under the copy: the phone stands where they were. */
-@media (min-width: 1025px) {
-  .hero-corner { z-index: 3; }
-  .hero-line { text-shadow: 0 1px 2px #000, 0 0 14px rgba(0, 0, 0, .95); }
-  /* .hero in front on purpose: this block sits earlier in the file than the
-     corners own rules, and at equal weight the later rule wins */
-  .hero .hero-corner-bottom-left { bottom: calc(6vh + 52px); }
-  .hero .hero-corner-bottom-right {
-    left: 6vw; right: auto; bottom: 6vh;
-    flex-direction: row; align-items: center;
-  }
-}
-
-/* The desktop headline. It fills the band between the header (84px) and the
-   copy's top edge (6vh + 201px from the bottom, see the corner rules), and is
-   vertically centred in it. Its width is what the laptop leaves: the stage's
-   left edge (same expression as .lap-stage) minus half the laptop, the 6vw
-   margin and a 32px gap. The font then comes from that width in container
-   units: 6.9cqi fits 24 monospace characters, the longer of its two lines,
-   and nowrap holds it to exactly two. */
-.hero-hook {
-  display: none;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px #000, 0 0 18px rgba(0, 0, 0, .95);
-}
-.hero-hook-title {
-  display: block; font-weight: 700; line-height: 1.08; letter-spacing: -.02em;
-  color: var(--fg); white-space: nowrap;
-}
-.hero-hook-title em { font-style: normal; color: var(--accent); }
-.hero-hook-sub { display: block; line-height: 1.7; letter-spacing: .08em; color: var(--green); }
-@media (min-width: 1025px) {
-  .hero-hook {
-    position: absolute; z-index: 3; left: 6vw; top: 84px; bottom: calc(6vh + 225px);
-    width: calc(min(63%, 100% - 24px - var(--lw) * .68) - var(--lw) * .5 - 6vw - 32px);
-    display: flex; flex-direction: column; justify-content: center; gap: 1.1rem;
-    container-type: inline-size; pointer-events: none;
-  }
-  .hero-hook-title {
-    font-size: min(3vh, 40px);
-    font-size: min(6.9cqi, 64px);
-  }
-  .hero-hook-sub { font-size: .78rem; }
-  /* on narrow desktops (about 1025-1250px wide with a tall screen) the laptop
-     takes nearly all the width and the headline would shrink under 20px,
-     where it no longer shouts. Then it steps aside rather than whisper. */
-  @container (max-width: 289px) {
-    .hero-hook-title, .hero-hook-sub { display: none; }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lap, .lap-lid, .lap-screen { transition: none; }
-  .lap-shot.is-scrolling { animation: none; }
-}
-
-/* ---- the phone ----
-   Two appearances, one look. Below 768px it replaces the laptop, showing each
-   site's mobile version with the tabs as chips underneath. On a desktop it
-   stands beside the laptop (.lap-phone), showing the mobile version of
-   whichever project the laptop has open. A phone has nothing to open, so it
-   wakes instead: it rises from lying back, and the screen powers on. Every
-   size comes from --ph, which the container holding it sets. */
-.ph {
-  position: relative; flex: none; width: var(--pw); height: var(--ph);
-  transform-style: preserve-3d;
-  transform: rotateX(55deg) translateY(10%) scale(.9);   /* lying back, asleep */
-  opacity: 0;
-  transition: transform 1.2s cubic-bezier(.2, .9, .25, 1.08) .15s, opacity .5s ease .15s;
-}
-.ph.is-on { opacity: 1; }
-.ph.is-open { transform: rotateY(-16deg) rotateX(5deg); }
-/* only the parts meant to be pressed take the pointer, so no invisible plane
-   of the rotated body can sit over them */
-.ph, .ph * { pointer-events: none; }
-.ph-view, .ph-view-link, .ph-urlbar { pointer-events: auto; }
-/* the body's thickness: its outline again, pushed back */
-.ph-side {
-  position: absolute; inset: 0; border-radius: calc(var(--pw) * .17);
-  background: #0a0a0a; box-shadow: 0 0 0 1px #262626 inset;
-  transform: translateZ(calc(var(--pw) * -.06));
-}
-.ph-body {
-  position: absolute; inset: 0; border-radius: calc(var(--pw) * .17);
-  padding: calc(var(--pw) * .035);
-  background: linear-gradient(145deg, #2c2c2c, #111 45%, #1c1c1c);
-  box-shadow: 0 0 0 1px #343434 inset, 0 28px 60px rgba(0, 0, 0, .75);
-}
-.ph-screen {
-  position: relative; width: 100%; height: 100%; overflow: hidden;
-  border-radius: calc(var(--pw) * .135); background: #000;
-  opacity: 0; filter: brightness(2.6);
-  transition: opacity .35s ease 1s, filter .9s ease 1s;
-}
-.ph.is-open .ph-screen { opacity: 1; filter: brightness(1); }
-.ph-island {
-  position: absolute; top: 2%; left: 50%; z-index: 2;
-  width: 32%; height: 3.4%; border-radius: 99px; background: #000;
-  transform: translateX(-50%);
-}
-.ph-view { position: absolute; inset: 0; overflow: hidden; background: #0d0d0d; }
-.ph-view-link { display: block; }
-.ph-shot { display: block; width: 100%; height: auto; will-change: transform; transition: opacity .25s ease; }
-.ph-shot.is-swapping { opacity: 0; }
-.ph-shot.is-scrolling {
-  animation: lap-scroll var(--dur, 12s) cubic-bezier(.45, .05, .55, .95) var(--delay, 1.6s) both;
-}
-/* the address bar sits at the bottom, the way phone browsers put it now */
-.ph-urlbar {
-  position: absolute; left: 9%; right: 9%; bottom: 2.6%; z-index: 2;
-  padding: .45em .9em; border-radius: 99px;
-  background: rgba(18, 18, 18, .88); box-shadow: 0 0 0 1px #2a2a2a inset;
-  font-size: calc(var(--pw) * .06); text-align: center; text-decoration: none;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #8a8a8a;
-}
-.ph-url span { display: none; }            /* no https:// on a bar this size */
-.ph-url b { color: var(--green); font-weight: 400; }
-
-/* below 768px the phone is the showcase: under the "calculate" button, with
-   the project chips in a column on its left */
-.ph-stage { display: none; }
-@media (max-width: 768px) {
-  .ph-stage {
-    /* --ph comes from .hero (the mobile hero rules further down) */
-    --pw: calc(var(--ph) * .47);
-    display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
-    gap: 1.1rem; position: relative; z-index: 2;
-    perspective: calc(var(--ph) * 3);
-    font-size: .6rem;
-  }
-  /* the chips start on the same left edge as the "calculate" button below;
-     the phone is centred in the room to their right, which is where it stood
-     when the pair was centred as one */
-  .ph-tabs { order: -1; flex: none; display: flex; flex-direction: column; gap: .55rem; }
-  .ph-stage > .ph { margin-inline: auto; }
-  .ph-tab {
-    display: flex; align-items: center; justify-content: flex-start;
-    padding: .9em 1.3em; border: 1px solid #262626; border-radius: 99px;
-    background: rgba(0, 0, 0, .65); color: #7a7a7a;
-    font: inherit; font-size: .66rem; letter-spacing: .05em; white-space: nowrap; cursor: pointer;
-    transition: color .2s ease, border-color .2s ease, background .2s ease;
-  }
-  /* the dot needs room these chips do not spend; the active chip lights up whole */
-  .ph-tab-dot { display: none; }
-  .ph-tab.is-active { color: var(--fg); border-color: var(--accent); background: rgba(232, 35, 26, .12); }
-  .ph-tab:focus-visible { outline: 1px solid var(--green); outline-offset: 1px; }
-}
-
-/* On a desktop: standing in front of the laptop's right-hand corner, level
-   with the front of the deck and reaching over the keyboard by 0.145 lw.
-   Everything is in --lw, so it scales with the laptop as one object. It wakes
-   a beat after the lid starts opening, and casts a shadow onto the deck. */
-.lap-phone {
-  --ph: calc(var(--lw) * .468);   /* 1.3x the .36 it started at */
-  --pw: calc(var(--ph) * .47);
-  position: absolute; z-index: 3;
-  left: calc(var(--lw) * .96);
-  top: calc(var(--lw) * .862 - 3px - var(--ph));
-  width: var(--pw); height: var(--ph);
-  perspective: calc(var(--ph) * 3);
-  font-size: .6rem;
-}
-.lap-phone .ph { transition-delay: .9s; }
-.lap-phone .ph-screen { transition-delay: 1.9s; }
-.lap-phone .ph-body {
-  box-shadow: 0 0 0 1px #343434 inset, -18px 26px 44px rgba(0, 0, 0, .85);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ph, .ph-screen, .lap-phone .ph, .lap-phone .ph-screen { transition: none; }
-  .ph-shot.is-scrolling { animation: none; }
-}
-#ascii-floor { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-corner { position: absolute; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
-.hero-corner-bottom-left {
-  left: 6vw; bottom: 6vh; line-height: 1.9;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem;
-}
-.hero-cta { align-self: flex-start; padding: .55em 1.15em; letter-spacing: .1em; }
-.hero-corner b { color: var(--green); font-weight: 700; }
-.hero-corner-bottom-right {
-  right: 4vw; bottom: 6vh;
-  display: flex; flex-direction: column; align-items: flex-end; gap: .7rem;
-}
-/* Telegram and "click to break" are secondary to "calculate the price", and
-   three solid accent blocks on one screen means none of them is the one to
-   press. These two drop to outlines: still findable in the corner, no longer
-   competing with the CTA. They light up on hover, which is where someone who
-   was looking for them will already be. */
-.hero-corner-bottom-right .btn-orange {
-  background: transparent;
-  color: var(--dim);
-  border: 1px solid #262626;
-  font-weight: 400;
-  transition: color .3s ease, border-color .3s ease, background .3s ease, transform .3s ease;
-}
-.hero-corner-bottom-right .btn-orange:hover {
-  background: transparent;
-  color: var(--fg);
-  border-color: #4a4a4a;
-  transform: translateY(-2px);
-}
-/* the break control is a <span>, so it has no pointer of its own to inherit */
-#break-btn { cursor: pointer; }
 
 /* ============ work ============ */
 .work { padding: 10vh 0; background: #000; }
@@ -1121,41 +764,6 @@ li.is-open .s-row .s-tag { opacity: 1; transform: translateX(0); }
   .site-header .lang-label { display: none; }
   /* the switch sits right before the burger, so its trailing gap is overhang */
   .site-header .lang .lang-btn:last-child { margin-right: 0; }
-
-  /* hero: one column that flows, instead of corners pinned over a 100vh box.
-     The headline, the phone, then "calculate" with the pitch under it. The
-     phone stands above them, but the button is laid over the foot of the
-     phone (8.5% of its height, as it was placed by hand). Then the two quiet
-     buttons. On a short phone the hero grows past one screen rather than
-     stacking things on top of each other. */
-  .lap-stage { display: none; }
-  .hero {
-    /* 368px on a 375x812 phone, where it was placed by hand; scales from
-       there. Set here, not on .ph-stage, because the copy's overlap is
-       measured in it too. */
-    --ph: min(400px, 98vw, 46vh);
-    --ph: min(400px, 98vw, 46svh);
-    height: auto; min-height: 100vh; min-height: 100svh;
-    display: flex; flex-direction: column; gap: 1.5rem;
-    padding: 76px 5vw 7vh;
-  }
-  .hero-hook { display: flex; flex-direction: column; gap: .6rem; order: 1; position: relative; z-index: 3; }
-  /* 20.5px on a 375px phone, the size it was given by hand */
-  .hero-hook-title { font-size: min(5.47vw, 26px); }
-  .hero-hook-sub { font-size: .62rem; }
-  /* pulled up to the headline's sub-line, leaving ~5px instead of the column gap */
-  .ph-stage { order: 2; margin-top: calc(.3rem - 1.5rem); }
-  /* above the phone's layer (.ph-stage is z-index 2) */
-  .hero-corner { position: relative; inset: auto; z-index: 3; }
-  /* The button overlaps only the phone's bottom bezel: the address bar ends
-     3.2% of the phone's height above its foot, and the button starts 6px
-     under that, so the site's link on the mockup stays readable. (It was
-     8.5% of the height, which put the button over the link.) */
-  .hero-corner-bottom-left {
-    order: 3; font-size: .68rem; line-height: 2;
-    margin-top: calc(-1.5rem - var(--ph) * .032 + 6px);
-  }
-  .hero-corner-bottom-right { order: 4; flex-direction: row; align-items: center; }
 
   .work-title { font-size: .95rem; }
 
@@ -1799,3 +1407,40 @@ li.is-open .s-row .s-tag { opacity: 1; transform: translateX(0); }
   .calc-paper.is-final .calc-total-val { animation: none; }
   .calc-dev, .calc-cat, .calc-opt, .co-name, .calc-reset, .calc-paper { transition: none; }
 }
+
+/* ============ Terminal 2.0 typography (every page) ============
+   One place that says which voice each kind of text speaks in. Mono stays
+   the default (labels, prompts, buttons, prices, the terminal chrome);
+   headlines are Unbounded and anything meant to be read as a sentence is
+   Onest. Sizes are nudged up where the text left mono, because a
+   proportional face at the same rem reads smaller. */
+.why-lead, .calc-lead, .cta-title,
+.page-main h1, .legal-main h1, .works-hero h1 {
+  font-family: var(--display); font-weight: 800; letter-spacing: -.035em;
+}
+.page-main h2, .legal-main h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
+.page-main h2::before { font-family: var(--mono); }
+.works-hero h1 .works-hero-kicker { font-family: var(--sans); letter-spacing: 0; }
+.ring-info .work-title { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; }
+
+.page-main h3, .why-row h3, .faq-item summary, .work-card h2,
+.cd-name, .cc-name, .cr-name {
+  font-family: var(--sans); font-weight: 600; letter-spacing: 0;
+}
+.why-row h3 { font-size: clamp(1rem, 1.5vw, 1.12rem); }
+.faq-item summary { font-size: clamp(.98rem, 1.8vw, 1.1rem); }
+
+.why-sub, .why-row p, .why-verdict-val, .calc-sub, .cta-sub,
+.page-main p, .page-main li, .page-lead, .legal-main p, .legal-main li,
+.faq-a p, .works-hero-sub, .work-card-desc, .ring-info .work-desc,
+.calc-step-note, .cd-note, .cc-desc, .co-note, .calc-note, .calc-tg-hint, .cr-note,
+.page-table td {
+  font-family: var(--sans); letter-spacing: 0;
+}
+.page-table td.price { font-family: var(--mono); }
+.why-sub, .calc-sub, .cta-sub { font-size: clamp(.95rem, 1.5vw, 1.08rem); }
+.why-row p { font-size: .9rem; line-height: 1.55; }
+.faq-a p { font-size: .95rem; line-height: 1.7; }
+.ring-info .work-desc { font-size: .98rem; color: #a9a9a9; }
+.cd-note, .cc-desc { font-size: .8rem; }
+.co-note { font-size: .74rem; }

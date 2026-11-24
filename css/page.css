@@ -34,7 +34,7 @@
   margin: 1.6rem 0 0.5rem;
   color: var(--fg, #e8e8e8);
 }
-.page-main p, .page-main li { font-size: 0.92rem; }
+.page-main p, .page-main li { font-size: 1rem; line-height: 1.7; }
 .page-main p { margin-bottom: 0.9rem; }
 .page-main ul, .page-main ol { margin: 0 0 1rem 1.2rem; }
 .page-main li { margin-bottom: 0.4rem; }

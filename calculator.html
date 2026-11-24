@@ -29,6 +29,8 @@
   <meta name="twitter:image" content="https://www.slv-visual.online/img/og-cover.png" />
   <link rel="preload" href="/fonts/jetbrains-mono-v24-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jetbrains-mono-v24-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/style.css?v=__V__" />
   <link rel="stylesheet" href="/css/legal.css?v=__V__" />
 __PAGE_LD__
@@ -183,10 +185,13 @@ __PAGE_LD__
                 </button>
 
                 <div class="calc-after" id="calc-after" hidden>
-                  <a class="cta-btn calc-send" href="__BASE__/#contact" id="calc-send">
+                  <a class="cta-btn calc-send" href="https://telegram.me/slv_visual" target="_blank" rel="noopener noreferrer" id="calc-send">
                     <span class="cta-btn-prompt" aria-hidden="true">&gt;</span>
-                    <span data-lang-block="uk">ЗАЛИШИТИ ЗАЯВКУ З ЦИМ РОЗРАХУНКОМ</span><span data-lang-block="en">SEND A REQUEST WITH THIS ESTIMATE</span>
+                    <span data-lang-block="uk">НАПИСАТИ В TELEGRAM З ЦИМ РОЗРАХУНКОМ</span><span data-lang-block="en">MESSAGE US ON TELEGRAM WITH THIS ESTIMATE</span>
                   </a>
+                  <p class="calc-tg-hint" id="calc-copied" hidden>
+                    <span data-lang-block="uk">Розрахунок скопійовано — просто вставте його в чат.</span><span data-lang-block="en">The estimate is copied — just paste it into the chat.</span>
+                  </p>
                   <button type="button" class="calc-reset" id="calc-reset">
                     <span data-lang-block="uk">↻ ПЕРЕЗІБРАТИ</span><span data-lang-block="en">↻ REBUILD IT</span>
                   </button>

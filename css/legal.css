@@ -91,7 +91,7 @@
   letter-spacing: 0.02em;
 }
 .legal-main h2::before { content: "// "; color: var(--dim, #8a8a8a); }
-.legal-main p, .legal-main li { font-size: 0.92rem; }
+.legal-main p, .legal-main li { font-size: 1rem; line-height: 1.7; }
 .legal-main p { margin-bottom: 0.9rem; }
 .legal-main ul { margin: 0 0 0.9rem 1.2rem; }
 .legal-main li { margin-bottom: 0.4rem; }
