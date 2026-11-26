@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.floman.life" }],
+      "destination": "https://floman.life/$1",
+      "permanent": true
+    }
+  ]
+}
