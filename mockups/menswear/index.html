@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* без кінцевого слеша відносні шляхи ламаються */if(location.protocol!=="file:"&&!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname.replace(/\/index$/,"")+"/"+location.search+location.hash)</script>
+<title>FLOMAN — Чоловічий одяг із характером</title>
+<meta name="description" content="FLOMAN — чоловічий одяг: костюми, пальта, трикотаж і база на щодень. Речі, що тримають форму й настрій.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<main>
+
+  <!-- HERO -->
+  <a class="mh2" href="catalog.html#c=winter">
+    <div class="mh2__track" id="heroTrack">
+      <div class="mh2__slide">
+        <img src="https://images.unsplash.com/photo-1765175098255-412bb16b8341?auto=format&fit=crop&w=1400&h=1200&q=75" alt="Двоє чоловіків у костюмах FLOMAN" fetchpriority="high">
+      </div>
+      <div class="mh2__slide">
+        <img src="https://images.unsplash.com/photo-1738680485898-17b7e7fecc58?auto=format&fit=crop&w=1400&h=1200&q=75" alt="Чоловіки в базових речах FLOMAN">
+      </div>
+    </div>
+    <div class="mh2__shade"></div>
+    <div class="mh2__logo mh2__logo--desktop"><svg><use href="#orn"/></svg></div>
+    <div class="mh2__content">
+      <div class="mh2__logo mh2__logo--mobile"><svg><use href="#orn"/></svg></div>
+      <h1 class="mh2__heading">Яка твоя зимова форма?</h1>
+      <div class="mh2__description"><p>Стримана, ділова чи просто тепла: обери речі, що тримають твій характер.</p></div>
+      <span class="mh2__button">Обрати свій Winter Form</span>
+    </div>
+  </a>
+
+  <!-- BESTSELLERS -->
+  <section class="tabsec" id="bestsellers">
+    <ul class="tabs" role="tablist">
+      <li><button class="tab is-active" role="tab" aria-selected="true" data-tab="best">Бестселери</button></li>
+      <li><button class="tab" role="tab" aria-selected="false" data-tab="new">Новинки</button></li>
+    </ul>
+    <div class="slider" id="bestSlider">
+      <div class="slider__track"></div>
+      <button class="slider__arrow slider__arrow--prev" aria-label="Попередній" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <button class="slider__arrow slider__arrow--next" aria-label="Наступний">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- COLLECTION SCROLL -->
+  <section class="cks" id="cks">
+    <div class="cks__sticky">
+      <div class="cks__track" id="cksTrack">
+        <div class="cks__card">
+          <a href="catalog.html#c=suits" class="cks__cover" tabindex="-1" aria-hidden="true"></a>
+          <img class="cks__img" src="https://images.unsplash.com/photo-1546572797-e8c933a75a1f?auto=format&fit=crop&w=1500&h=1500&q=75" alt="" loading="lazy">
+          <span class="cks__title">Костюми</span>
+          <a href="catalog.html#c=suits" class="cks__link">Дивитися все</a>
+        </div>
+        <div class="cks__card">
+          <a href="catalog.html#c=coats" class="cks__cover" tabindex="-1" aria-hidden="true"></a>
+          <img class="cks__img" src="https://images.unsplash.com/photo-1610871276695-5e79e9cd497c?auto=format&fit=crop&w=1500&h=1500&q=75" alt="" loading="lazy">
+          <span class="cks__title">Пальта</span>
+          <a href="catalog.html#c=coats" class="cks__link">Дивитися все</a>
+        </div>
+        <div class="cks__card">
+          <a href="catalog.html#c=knit" class="cks__cover" tabindex="-1" aria-hidden="true"></a>
+          <img class="cks__img" src="https://images.unsplash.com/photo-1642886512884-529c2fa16aa9?auto=format&fit=crop&w=1500&h=1500&q=75" alt="" loading="lazy">
+          <span class="cks__title">Трикотаж</span>
+          <a href="catalog.html#c=knit" class="cks__link">Дивитися все</a>
+        </div>
+        <div class="cks__card">
+          <a href="catalog.html#c=outer" class="cks__cover" tabindex="-1" aria-hidden="true"></a>
+          <img class="cks__img" src="https://images.unsplash.com/photo-1688685567150-f3f6bf7c17e1?auto=format&fit=crop&w=1500&h=1500&q=75" alt="" loading="lazy">
+          <span class="cks__title">Шкіряні куртки</span>
+          <a href="catalog.html#c=outer" class="cks__link">Дивитися все</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM BANNER -->
+  <section class="film" id="about">
+    <a class="film__frame" href="about.html" aria-label="Про бренд FLOMAN">
+      <img src="https://images.unsplash.com/photo-1774813958455-9645e58dbb19?auto=format&fit=crop&crop=faces&w=2200&h=830&q=75" alt="" loading="lazy">
+      <span class="film__orn"><svg><use href="#orn"/></svg></span>
+    </a>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="rte">
+    <p class="rte__sub">Слідкуй за формою</p>
+    <p class="rte__nick"><a href="#" data-demo><strong>@FLOMAN</strong></a></p>
+  </section>
+
+  <section class="social">
+    <div class="social__track" id="social">
+      <div class="social__card">
+        <a class="social__media" href="#" data-demo><img src="https://images.unsplash.com/photo-1688111421205-a0a85415b224?auto=format&fit=crop&w=950&h=1180&q=70" alt="" loading="lazy"><i class="social__badge"></i></a>
+        <a class="social__nick" href="#" data-demo>@marko.levchuk</a>
+      </div>
+      <div class="social__card">
+        <a class="social__media" href="#" data-demo><img src="https://images.unsplash.com/photo-1763610452420-71b91bc59160?auto=format&fit=crop&w=950&h=1180&q=70" alt="" loading="lazy"><i class="social__badge"></i></a>
+        <a class="social__nick" href="#" data-demo>@by.ostap</a>
+      </div>
+      <div class="social__card">
+        <a class="social__media" href="#" data-demo><img src="https://images.unsplash.com/photo-1788500304960-ea146cc872a8?auto=format&fit=crop&w=950&h=1180&q=70" alt="" loading="lazy"><i class="social__badge"></i></a>
+        <a class="social__nick" href="#" data-demo>@daaanylo</a>
+      </div>
+      <div class="social__card">
+        <a class="social__media" href="#" data-demo><img src="https://images.unsplash.com/photo-1599591829520-2bd268e1a0ab?auto=format&fit=crop&w=950&h=1180&q=70" alt="" loading="lazy"><i class="social__badge"></i></a>
+        <a class="social__nick" href="#" data-demo>@nazar.petrovskyi</a>
+      </div>
+      <div class="social__card">
+        <a class="social__media" href="#" data-demo><img src="https://images.unsplash.com/photo-1667635975534-8258618643bb?auto=format&fit=crop&w=950&h=1180&q=70" alt="" loading="lazy"><i class="social__badge"></i></a>
+        <a class="social__nick" href="#" data-demo>@black_coat_kyiv</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO TEXT -->
+  <section class="seo">
+    <div class="seo__box" id="seoBox">
+      <div class="seo__content">
+        <h3>Чоловічий одяг: основа впевненого стилю на щодень</h3>
+        <p>Сучасний магазин чоловічого одягу — це простір, де можна зібрати гардероб для роботи, вихідних, подорожей і тих днів, коли хочеться виглядати трохи зібраніше, ніж зазвичай. У FLOMAN ми шиємо речі для чоловіків, яким важливо почуватися вільно й водночас тримати форму.</p>
+        <p>Дизайн має значення, але він не замінює вдалу посадку. Піджак має сидіти в плечах без натягу, штани — не обмежувати крок, а тканина — бути приємною саме вам. Коли ці деталі збігаються, одяг перестає бути просто необхідністю й стає частиною характеру.</p>
+        <p>У колекціях FLOMAN стриманість не протиставляється комфорту. Можна купити лаконічну базу на щодень, зібрати теплий комплект на зиму або обрати виразну річ для особливої нагоди.</p>
+        <h3>Асортимент магазину чоловічого одягу</h3>
+        <p>Повноцінний асортимент допомагає зібрати гардероб під різні сценарії, а не шукати одну річ «на все». Для бази потрібні сорочки, лонгсліви й добрі штани, для холоду — пальта, тренчі та щільний трикотаж, а для подій — костюми й піджаки.</p>
+        <p>У FLOMAN кожна лінійка має свій характер: стриманий Flint, діловий Steel, теплий Oak чи вечірній Smoke. Так легше обирати не лише фасон, а й відчуття, з яким хочеться прожити день.</p>
+        <h3>Костюми та піджаки: як обрати посадку</h3>
+        <p>Орієнтуйтеся на плечі: саме вони визначають, чи сидить піджак. Рукав має відкривати манжет сорочки приблизно на сантиметр, а застебнутий ґудзик не повинен тягнути тканину. Двобортний крій додає ваги силуету, однобортний — універсальніший на щодень.</p>
+        <h3>Верхній одяг на холодний сезон</h3>
+        <p>Пальто варто обирати з запасом під шар трикотажу. Вовна тримає тепло й форму, тренч рятує в міжсезоння, а шкіряна куртка працює з усім — від худі до сорочки з краваткою. Звертайте увагу на довжину: до середини стегна — практично, нижче коліна — виразно.</p>
+        <h3>FAQ</h3>
+        <h3>Як визначити свій розмір?</h3>
+        <p>Виміряйте обхват грудей, талії та довжину рукава і звірте їх із розмірною сіткою конкретної моделі. Не покладайтеся лише на звичне маркування: посадка залежить від крою.</p>
+        <h3>Чи можна обміняти або повернути річ?</h3>
+        <p>Так, протягом 14 днів, якщо річ не була в носінні й збережено ярлики. Якщо сумніваєтеся між двома розмірами — напишіть менеджеру ще до замовлення.</p>
+      </div>
+    </div>
+    <button class="seo__toggle" id="seoToggle" aria-expanded="false">Читати більше</button>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

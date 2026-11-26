@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформлення замовлення — FLOMAN</title>
+<meta name="description" content="Оформлення замовлення в магазині FLOMAN.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+
+<main>
+<nav class="crumbs" aria-label="Хлібні крихти"><a href="./">Головна</a><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1"><path d="m5 3 4 4-4 4"/></svg><span>Оформлення замовлення</span></nav>
+  <section class="done" id="coDone" hidden>
+    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="28" cy="28" r="27"/><path d="m17 28.500 8 8 14-16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 class="h-xl">Дякуємо, <span id="coName"></span>!</h1>
+    <p>Замовлення <b id="coNo"></b> на суму <b id="coTotal"></b> прийнято. Підтвердження надішлемо на <b id="coMail"></b>, а менеджер зв’яжеться з вами протягом години в робочий час.</p>
+    <div class="done__btns"><a class="btn-pill btn-pill--auto btn-pill--dark" href="catalog.html">Продовжити покупки</a><a class="btn-pill btn-pill--auto" href="./">На головну</a></div>
+  </section>
+
+  <section class="empty empty--page" id="coEmpty" hidden>
+    <p class="h-xl">Кошик порожній</p>
+    <p>Додайте речі в кошик, щоб оформити замовлення.</p>
+    <a class="btn-pill btn-pill--auto" href="catalog.html">Перейти до каталогу</a>
+  </section>
+
+  <div class="co" id="coWrap">
+    <form class="co__main" id="coForm" novalidate>
+      <h1 class="h-xl">Оформлення замовлення</h1>
+
+      <fieldset>
+        <legend>Контактні дані</legend>
+        <div class="fld-2">
+          <label class="fld"><span>Ім’я</span><input name="fname" autocomplete="given-name" required></label>
+          <label class="fld"><span>Прізвище</span><input name="lname" autocomplete="family-name" required></label>
+          <label class="fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" pattern="[0-9 \(\)+\-]{10,19}" required></label>
+          <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Доставка</legend>
+        <label class="opt"><input type="radio" name="ship" value="branch" checked><span>Нова пошта — у відділення<small>1–3 дні по Україні</small></span></label>
+        <label class="opt"><input type="radio" name="ship" value="locker"><span>Нова пошта — у поштомат<small>1–3 дні, для посилок до 30 кг</small></span></label>
+        <label class="opt"><input type="radio" name="ship" value="courier"><span>Кур’єр Нової пошти<small>За адресою, у зручний час</small></span></label>
+        <div class="fld-2">
+          <label class="fld"><span>Місто</span><input name="city" autocomplete="address-level2" required></label>
+          <label class="fld"><span id="coPlaceLabel">Номер відділення</span><input name="place" id="coPlace" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Оплата</legend>
+        <label class="opt"><input type="radio" name="pay" value="card" checked><span>Карткою онлайн<small>Visa, Mastercard, Apple Pay, Google Pay</small></span></label>
+        <label class="opt"><input type="radio" name="pay" value="cod"><span>Під час отримання<small>Накладений платіж, комісія за тарифами перевізника</small></span></label>
+        <label class="fld" style="margin-top:24px"><span>Коментар до замовлення (необов’язково)</span><textarea name="note" rows="2"></textarea></label>
+      </fieldset>
+
+      <label class="opt co__agree"><input type="checkbox" name="agree" required><span>Я погоджуюся з <a href="terms.html">договором публічної оферти</a> та <a href="privacy.html">політикою конфіденційності</a></span></label>
+      <button class="btn-pill btn-pill--dark" id="coSubmit">Підтвердити замовлення</button>
+    </form>
+    <aside class="co__side" id="coSum" aria-label="Ваше замовлення"></aside>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
