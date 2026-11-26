@@ -141,7 +141,9 @@ summary::-webkit-details-marker{display:none}
 .rte__sub{font-size:14px;line-height:18px}
 .rte__nick{margin-top:5px;font-size:20px;line-height:24px}
 .rte__nick a{border-bottom:2px solid currentColor}
-.social{padding:25px 0}
+.social{position:relative;padding:25px 0}
+.social .slider__arrow{top:calc(25px + 31.25vw*584/472/2)}
+.social__media{-webkit-user-drag:none}
 .social__track{display:flex;gap:10px;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;cursor:grab}
 .social__track::-webkit-scrollbar{display:none}
 .social__track.is-drag{cursor:grabbing}

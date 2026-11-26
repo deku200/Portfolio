@@ -54,6 +54,18 @@
     soc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl0 = soc.scrollLeft; });
     addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 4) { moved = true; soc.classList.add('is-drag'); } soc.scrollLeft = sl0 - d; });
     addEventListener('pointerup', () => { down = false; soc.classList.remove('is-drag'); });
+    addEventListener('pointercancel', () => { down = false; soc.classList.remove('is-drag'); });
+    /* без цього браузер починає «тягнути» посилання з фото й обриває прокрутку */
+    soc.addEventListener('dragstart', e => e.preventDefault());
+    const socBox = soc.parentElement;
+    socBox.insertAdjacentHTML('beforeend', `<button class="slider__arrow slider__arrow--prev" aria-label="Попередні фото" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="slider__arrow slider__arrow--next" aria-label="Наступні фото"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 3 5 5-5 5"/></svg></button>`);
+    const sPrev = $('.slider__arrow--prev', socBox), sNext = $('.slider__arrow--next', socBox);
+    const socSync = () => { sPrev.hidden = soc.scrollLeft < 8; sNext.hidden = soc.scrollLeft > soc.scrollWidth - soc.clientWidth - 8; };
+    const socStep = () => soc.firstElementChild.offsetWidth + 10;
+    sPrev.onclick = () => soc.scrollBy({ left: -socStep(), behavior: 'smooth' });
+    sNext.onclick = () => soc.scrollBy({ left: socStep(), behavior: 'smooth' });
+    soc.addEventListener('scroll', socSync, { passive: true }); addEventListener('resize', socSync); socSync();
     soc.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
     const box = $('#seoBox'), tg = $('#seoToggle');
