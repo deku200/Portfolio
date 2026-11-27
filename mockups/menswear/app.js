@@ -230,7 +230,7 @@
     if (o) { e.preventDefault(); return open(o.dataset.open); }
     if (e.target.closest('[data-close]') || e.target === veil || e.target.closest('.drawer a')) closeAll();
     const d = e.target.closest('a[href="#"]');
-    if (d) { e.preventDefault(); if (d.hasAttribute('data-demo')) toast('Посилання з’явиться після запуску сторінки бренду'); }
+    if (d) e.preventDefault();
   });
   document.addEventListener('keydown', e => e.key === 'Escape' && closeAll());
 
