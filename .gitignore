@@ -1,6 +1,9 @@
 node_modules/
 server/data/
 .env
+# local settings and Vercel state of the client mockups, whichever branch is open
+.env*.local
+.vercel/
 *.log
 npm-debug.log*
 
