@@ -71,8 +71,10 @@
     if (!reduce) setInterval(() => { if (!document.hidden && imgs.length > 1) { k = (k + 1) % imgs.length; show(k); } }, 3400);
   }
 
-  /* ---- the estimate: three ticks on top of the $400 base ---- */
-  const opts = $("opts"), tot = $("tot"), est = $("est-state");
+  /* ---- the estimate: three ticks on top of the $400 base. During the New Year
+     event the total rests at its flat price, and what climbs is the struck
+     regular sum beside it ---- */
+  const opts = $("opts"), tot = $("tot-was") || $("tot"), est = $("est-state");
   if (opts && tot) {
     let shown = 400, raf = 0;
     opts.addEventListener("click", (e) => {

@@ -121,6 +121,20 @@
     { id: "multi", price: 120, uk: "Особистий кабінет клієнта", en: "Customer account area" },
   ];
 
+  /* The New Year event. The Worker puts its price on <html> while it runs; with
+     no price there, nothing marked NY below does anything. The flat sum covers a
+     landing with any page blocks but the blog (that is a second page) and with
+     the services named here; everything else is added on top at its regular
+     price. This list is the offer: change it together with the terms on /landing. */
+  const NY = +document.documentElement.dataset.nyPrice || 0;
+  const NY_IN = ["pay.simple", "pay.full", "np", "booking", "tgnotify", "chat"];
+  const inNy = (o, g) => NY > 0 &&
+    (BLOCKS.includes(o) ? o.id !== "blog" : NY_IN.includes(g ? g.id + "." + o.id : o.id));
+  const nyOn = () => NY > 0 && state.cat === "landing";
+  // both labels are printed; .is-ny on the form decides which of them shows
+  const nyPrice = (o, g) => !inNy(o, g) ? "+" + money(o.price)
+    : `<span class="ny-list">+${money(o.price)}</span> <span class="ny-in">${bi("у ціні", "included")}</span>`;
+
   /* Fifty-five industries in one flat alphabetical run is a scroll, not a
      choice, so they are grouped by the kind of business rather than listed.
      Within a group the order is NOT fixed here: renderNiches sorts with
@@ -251,7 +265,9 @@
       <span class="cc-pick" aria-hidden="true"></span>
       <span class="cc-name">${bi(c.uk, c.en)}</span>
       <span class="cc-desc">${bi(c.descUk, c.descEn)}</span>
-      <span class="cc-price">${bi("від ", "from ")}${money(c.base)}</span>
+      <span class="cc-price">${NY && c.id === "landing"
+        ? `<s class="ny-was">${bi("від ", "from ")}${money(c.base)}</s> ${money(NY)}`
+        : bi("від ", "from ") + money(c.base)}</span>
     </label>`).join("");
 
   /* ------------------------------------------------ industry combobox ---- */
@@ -419,7 +435,7 @@
       <span class="co-pick" aria-hidden="true"></span>
       <span class="co-name">${bi(o.uk, o.en)}</span>
       <span class="co-dots" aria-hidden="true"></span>
-      <span class="co-price">+${money(o.price)}</span>
+      <span class="co-price">${nyPrice(o)}</span>
     </label>`;
 
   el("calc-blocks").innerHTML = BLOCKS.map((b) => optRow("block", b)).join("");
@@ -434,7 +450,7 @@
           <span class="co-pick" aria-hidden="true"></span>
           <span class="co-name">${bi(o.uk, o.en)}${o.noteUk ? `<em class="co-note">${bi(o.noteUk, o.noteEn)}</em>` : ""}</span>
           <span class="co-dots" aria-hidden="true"></span>
-          <span class="co-price">${o.price ? "+" + money(o.price) : bi("безкоштовно", "free")}</span>
+          <span class="co-price">${o.price ? nyPrice(o, g) : bi("безкоштовно", "free")}</span>
         </label>`).join("")}
     </div>`).join("");
 
@@ -490,25 +506,27 @@
     const d = dev(), c = cat();
     const lines = [];
     let total = 0;
+    let covered = 0; // the part of the total the New Year price stands in for
 
-    const push = (uk, en, price, tag) => {
+    const push = (uk, en, price, tag, inside) => {
       total += price;
+      if (inside) covered += price;
       lines.push({ uk, en, price, tag });
     };
 
-    push(c.uk, c.en, c.base, "base");
+    push(c.uk, c.en, c.base, "base", true);
     if (d.add) push("Виконавець: " + d.uk, "Developer: " + d.en, d.add, "dev");
 
     BLOCKS.forEach((b) => {
       if (!state.blocks.has(b.id)) return;
       if (b.only && b.only !== state.cat) return;
-      push(b.uk, b.en, b.price, "block");
+      push(b.uk, b.en, b.price, "block", inNy(b));
     });
 
     GROUPS.forEach((g) => {
       const o = groupOpt(g);
       if (!o || !o.price) return;
-      push(g.uk + ": " + o.uk, g.en + ": " + o.en, o.price, "group");
+      push(g.uk + ": " + o.uk, g.en + ": " + o.en, o.price, "group", inNy(o, g));
     });
 
     SERVICES.forEach((sv) => {
@@ -518,9 +536,12 @@
         push(sv.uk + " · " + n + " тов.", sv.en + " · " + n + " products",
              sv.price + n * sv.perProduct, "service");
       } else {
-        push(sv.uk, sv.en, sv.price, "service");
+        push(sv.uk, sv.en, sv.price, "service", inNy(sv));
       }
     });
+
+    // listed at regular prices, then brought down in one line: the saving is real
+    if (nyOn()) push("Новорічна акція", "New Year offer", NY - covered, "ny");
 
     /* The Melman referral comes off the one-off total only. Discounting a
        recurring fee would keep costing us every month for a one-time
@@ -552,21 +573,23 @@
   const goBtn = el("calc-go");
   const afterEl = el("calc-after");
   const stateEl = el("calc-state");
+  const goText = goBtn.querySelectorAll("[data-lang-block]");
+  const goPlain = [...goText].map((n) => n.textContent);
   let quote = build();
   let locked = false; // true once "calculate" has been pressed
 
   function renderLines() {
     quote = build();
     el("calc-lines").innerHTML = quote.lines.map((l) => `
-      <li class="calc-line${l.tag === "discount" ? " is-discount" : ""}">
+      <li class="calc-line${l.tag === "discount" || l.tag === "ny" ? " is-discount" : ""}">
         <span class="cl-name">${bi(l.uk, l.en)}</span>
         <span class="cl-dots" aria-hidden="true"></span>
         <span class="cl-price">${
           // before "calculate" the cut is named but not priced: a real figure
           // here would give away the total the button exists to reveal
-          l.tag === "discount"
-            ? (locked ? "−" + money(-l.price) : "−10%")
-            : money(l.price)}</span>
+          l.tag === "discount" && !locked && !nyOn()
+            ? "−10%"
+            : l.price < 0 ? "−" + money(-l.price) : money(l.price)}</span>
       </li>`).join("") +
       (quote.monthly ? `
       <li class="calc-line is-monthly">
@@ -576,6 +599,19 @@
       </li>` : "");
     stateEl.textContent = locked ? "● READY" : "● DRAFT";
     stateEl.classList.toggle("is-ready", locked);
+    if (NY && !locked) showNyTotal();
+  }
+
+  /* The New Year price is on every page already, so masking it here would only
+     look like a catch: the total is open from the start and stays put while the
+     visitor ticks things. The button says what it now does, take that price. */
+  function showNyTotal() {
+    const on = nyOn();
+    el("calc-config").classList.toggle("is-ny", on);
+    totalEl.classList.toggle("is-masked", !on);
+    totalEl.textContent = on ? money(quote.total) : "$•••";
+    goText[0].textContent = on ? "ЗАБРАТИ ЗА " + money(quote.total) : goPlain[0];
+    goText[1].textContent = on ? "GET IT FOR " + money(quote.total) : goPlain[1];
   }
 
   function unlock() {
@@ -620,6 +656,12 @@
   el("calc-melman").addEventListener("change", (e) => {
     state.melman = e.target.checked;
     unlock();
+  });
+  // coming back with the Back button, the browser ticks the box again by itself
+  // and fires no "change": without this the tick stays and the -10% does not
+  addEventListener("pageshow", () => {
+    const on = el("calc-melman").checked;
+    if (on !== state.melman) { state.melman = on; unlock(); }
   });
 
   /* ------------------------------------------------------- telegram handle */
@@ -722,7 +764,8 @@
     goBtn.hidden = true;
     totalEl.classList.remove("is-masked");
     paper.classList.add("is-final");
-    countUp(quote.total);
+    if (nyOn()) totalEl.textContent = money(quote.total); // it was never hidden
+    else countUp(quote.total);
 
     subEl.hidden = !quote.monthly;
     if (quote.monthly) {

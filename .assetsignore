@@ -35,3 +35,11 @@ backup/
 
 # repo tooling (showcase capture script) — never served
 tools/
+
+# client mockups live here but are deployed on their own (FLOMAN on Vercel), and
+# their folder holds a .env.local: neither may ever ride along with this site
+mockups/
+.env.*
+
+# the Worker serves this one itself: it carries the New Year offer while it runs
+/llms.txt

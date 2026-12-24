@@ -24,8 +24,9 @@ import robotsTxt from "../robots.txt";
 import llmsTxt from "../llms.txt";
 import sitemapXml from "../sitemap.xml";
 import webmanifest from "../site.webmanifest";
+import { clock, gate, nyDress, nyOffer, nyOn } from "./new-year.js";
 
-const PAGES = {
+const RAW = {
   "index.html": indexHtml,
   "admin.html": adminHtml,
   "projects.html": projectsHtml,
@@ -36,6 +37,14 @@ const PAGES = {
   "online-store.html": storeHtml,
   "calculator.html": calcHtml,
 };
+
+/* Each page in both states, the normal one and the New Year event's, cut once
+   when the isolate boots; which of the two is served is decided per request. */
+const PAGES = {}, PAGES_NY = {};
+for (const file of Object.keys(RAW)) {
+  PAGES[file] = gate(RAW[file], false);
+  PAGES_NY[file] = gate(RAW[file], true);
+}
 
 /* ---------------------------------------------------------------- helpers */
 /* No third party runs script here: everything the pages load is served from
@@ -556,7 +565,7 @@ function pageFaq(html, lang) {
   return out;
 }
 
-function pageLd(file, lang) {
+function pageLd(file, lang, ny) {
   const cfg = SERVICE_LD[file] && SERVICE_LD[file][lang];
   if (!cfg) return "";
   const base = ORIGIN + (lang === "en" ? "/en" : "");
@@ -572,7 +581,7 @@ function pageLd(file, lang) {
       areaServed: AREA_SERVED,
       availableLanguage: ["uk", "en"],
       url: self,
-      offers: cfg.offers.map(([name, price]) => ({
+      offers: (ny && file !== "online-store.html" ? [nyOffer(lang, ORIGIN)] : []).concat(cfg.offers.map(([name, price]) => ({
         "@type": "Offer",
         name,
         price: String(price),
@@ -587,7 +596,7 @@ function pageLd(file, lang) {
         },
         availability: "https://schema.org/InStock",
         url: self,
-      })),
+      }))),
     },
     {
       "@type": "BreadcrumbList",
@@ -599,7 +608,7 @@ function pageLd(file, lang) {
     },
   ];
 
-  const faq = pageFaq(PAGES[file], lang);
+  const faq = pageFaq((ny ? PAGES_NY : PAGES)[file], lang);
   if (faq.length >= 2) {
     graph.push({
       "@type": "FAQPage",
@@ -620,9 +629,10 @@ function pageLd(file, lang) {
 
 /* Built once per isolate: the free plan caps CPU at 10ms per request, which is
    nowhere near enough to re-serialise this on every hit. */
-const PAGE_LD = {};
+const PAGE_LD = {}, PAGE_LD_NY = {};
 for (const file of Object.keys(SERVICE_LD)) {
-  PAGE_LD[file] = { uk: pageLd(file, "uk"), en: pageLd(file, "en") };
+  PAGE_LD[file] = { uk: pageLd(file, "uk", false), en: pageLd(file, "en", false) };
+  PAGE_LD_NY[file] = { uk: pageLd(file, "uk", true), en: pageLd(file, "en", true) };
 }
 
 /* ------------------------------------------------------------------ pages */
@@ -636,7 +646,11 @@ function servePage(file, env, lang) {
   const altEn = ORIGIN + "/en" + p;
   const meta = (META[file] && META[file][lang]) || null;
 
-  let html = PAGES[file]
+  const now = clock(env);
+  const ny = file !== "admin.html" && nyOn(now);
+  const ldFor = (ny ? PAGE_LD_NY : PAGE_LD)[file];
+
+  let html = (ny ? PAGES_NY : PAGES)[file]
     .replace(/__V__/g, version)
     .replace(/__LANG__/g, lang)
     // "" or "/en": turns every in-site link into the copy in the same language
@@ -668,7 +682,8 @@ function servePage(file, env, lang) {
     .replace(/__LD_KNOWSABOUT__/g, JSON.stringify(ld.knowsAbout))
     .replace(/__LD_AREA__/g, () => JSON.stringify(AREA_SERVED))
     .replace(/__FAQ_LD__/g, file === "index.html" ? FAQ_LD[lang] || "" : "")
-    .replace(/__PAGE_LD__/g, () => (PAGE_LD[file] && PAGE_LD[file][lang]) || "");
+    .replace(/__PAGE_LD__/g, () => (ldFor && ldFor[lang]) || "");
+  if (ny) html = nyDress(html, { file, lang, v: version, now });
 
   /* A fresh nonce on every page. Nothing of ours is inline: it is there for
      the bot-detection script Cloudflare's edge appends before </html>
@@ -743,7 +758,9 @@ export default {
       }
 
       if (path === "/robots.txt") return textResponse(robotsTxt, "text/plain; charset=utf-8");
-      if (path === "/llms.txt") return textResponse(llmsTxt, "text/plain; charset=utf-8");
+      if (path === "/llms.txt") {
+        return textResponse(gate(llmsTxt, nyOn(clock(env))), "text/plain; charset=utf-8");
+      }
       if (path === "/sitemap.xml") return textResponse(sitemapXml, "application/xml; charset=utf-8");
       if (path === "/site.webmanifest") return textResponse(webmanifest, "application/manifest+json");
 
