@@ -15,6 +15,9 @@ slv_visual (brand mark "SV") is a small team led by Yaroslav that combines web d
 Published in full at https://www.slv-visual.online/price. All figures in USD and all are floors, not ceilings.
 
 - Landing / corporate site: from $400, from 4 days
+<!--ny-->
+- New Year offer, 24 December 2026 to 10 January 2027 inclusive: any one-page landing for a flat $250. That covers every page block (except a blog), a second language, SEO basics, card payments with Google Pay and Apple Pay, Nova Poshta, online booking, requests to Telegram and chat. Priced separately: a blog, a customer account, a foreign payment provider, CRM, GA4 and Meta Pixel, email campaigns, an admin panel, an AI assistant, full SEO, copywriting and the developer premium. Online stores and multi-page sites are not covered. Terms: https://www.slv-visual.online/landing#new-year
+<!--/ny-->
 - Online store / e-commerce: from $900, from 9 days
 - Developer premium by experience: $0 (1 year) / +$100 (3 years) / +$300 (6 years)
 - Included in every build: hero and offer, about block, request form, phone and tablet layouts, domain hookup, launch, SEO basics, and the first month of support free

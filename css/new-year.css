@@ -1,0 +1,191 @@
+/* The New Year event: any one-page landing for $250, 24 December – 10 January.
+   Linked by the Worker only while the event runs (worker/new-year.js), after
+   the page's own stylesheet. Colours come from whichever one that is: home.css
+   calls the red --red, style.css calls it --accent. */
+:root { --ny-red: #e8231a; --ny-green: #9dff9e; --ny-dim: #8f8f8f; }
+
+.ny-was { color: var(--ny-dim); text-decoration-color: var(--ny-red); }
+.ny-now { color: var(--ny-green); white-space: nowrap; }
+.ny-nw { white-space: nowrap; }
+/* the home page: the old price is always the smaller one */
+.k .ny-was { margin-left: .5em; letter-spacing: .04em; }
+.val .ny-was { font-size: .52em; font-weight: 600; letter-spacing: -.02em; text-shadow: none; text-decoration-thickness: 2px; }
+
+/* ======================================================= the home page ==== */
+/* ---- hero: both columns share a top and a bottom edge ---- */
+.hero.ny { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding: 26px 20px 44px; align-items: stretch; }
+.ny-copy { display: flex; flex-direction: column; }
+.ny-copy .prompt { margin: 0 0 10px; line-height: 36px; }
+.ny-copy h1 { font-size: clamp(33px, 4.45vw, 62px); line-height: 1.02; margin-top: auto; }
+.ny-copy h1 b { display: block; font-weight: 800; font-size: 2em; line-height: .98; letter-spacing: -.055em; margin-left: -.03em; }
+.ny-copy h1 .h1-2 { text-shadow: 0 0 40px rgba(157, 255, 158, .16); }
+.ny-copy .lead { max-width: 46ch; margin: 22px 0 28px; text-wrap: balance; }
+.ny-copy .lead b { color: var(--fg); font-weight: 400; }
+.ny-copy .acts { margin-bottom: 28px; }
+
+.ny-when { display: flex; gap: 14px 34px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--mono); }
+.ny-when b { display: block; }
+.ny-left { white-space: nowrap; min-width: 13.2em; }
+.ny-left b { font-size: 25px; line-height: 30px; margin-top: 6px; min-height: 30px; }
+.ny-dates { font-size: 12px; line-height: 1.7; color: #8a8a8a; }
+.ny-dates b { color: var(--fg); font-weight: 400; font-size: 13px; }
+.ny-dates a { color: #c4c4c4; border-bottom: 1px solid #4a4a4a; }
+.ny-dates a:hover { color: var(--green); border-color: currentColor; }
+
+/* ---- the window with the tree ----
+   --em is the one dial: the size of a character of the tree. The scene is
+   exactly as tall as the tree, so nothing moves when the script takes over. */
+.ny-win { --em: min(clamp(10px, 1.482vh, 13.34px), 1.27vw); }
+.ny-win .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ny-win .bar em { white-space: nowrap; }
+.ny-scene { position: relative; height: calc(var(--em) * 40.8); overflow: hidden; }
+.ny-scene pre { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 600 var(--em)/1.2 var(--mono); font-variant-ligatures: none; color: #5f9a60; }
+.ny-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ny-scene.is-lit pre { visibility: hidden; }
+
+/* beside the trunk: what the machine says, and the price. Sized by --em, so
+   that both always fit into the trunk's four rows */
+.ny-log, .ny-price { position: absolute; background: #070707; } /* the snow passes behind them */
+.ny-log { left: 22px; bottom: calc(var(--em) * .6); display: grid; grid-auto-rows: calc(var(--em) * 1.2); font-family: var(--mono); font-size: min(11px, var(--em)); line-height: calc(var(--em) * 1.2); color: var(--dim); }
+.ny-log span { white-space: nowrap; }
+.ny-log i { font-style: normal; color: var(--green); }
+.ny-price { right: 22px; bottom: calc(var(--em) * .75); display: flex; align-items: center; gap: 12px; }
+.ny-price span { font: 11px/1.4 var(--mono); color: #8a8a8a; text-align: right; }
+.ny-price s { display: block; font-size: 18px; line-height: 1.2; color: #d0d0d0; text-decoration: line-through 1px var(--red); }
+.ny-price b { font-family: var(--display); font-weight: 800; font-size: calc(var(--em) * 3); line-height: 1; letter-spacing: -.05em; color: var(--green); }
+
+.ny-plugs { list-style: none; display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 36px; padding: 16px 22px 18px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 1.35; color: #c4c4c4; }
+.ny-plugs li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding-left: 14px; white-space: nowrap; transition: color .3s; }
+.ny-plugs li::before { content: ""; position: absolute; left: 0; top: .42em; width: 6px; height: 6px; border-radius: 50%; background: #fff; transition: background-color .3s; }
+.ny-plugs li:nth-child(3n+2)::before { background: var(--red); }
+.ny-plugs li:nth-child(3n)::before { background: var(--green); }
+/* what the item costs in the regular list, struck out with the total */
+.ny-plugs li[data-p]::after { content: "$" attr(data-p); content: "$" attr(data-p) / ""; color: #8a8a8a; text-decoration: line-through; }
+
+/* while the lights are coming on; js/new-year.js adds and removes this */
+.is-wait .bar em { color: var(--dim); }
+.is-wait .ny-price s { visibility: hidden; } /* the sum is still being added up in the big figure */
+.is-wait .ny-price b { color: var(--fg); }
+.is-wait .ny-plugs li:not(.on) { color: var(--dim); }
+.is-wait .ny-plugs li:not(.on)::before { background: #2c2c2c; }
+.is-wait .ny-plugs li[data-p]::after { text-decoration-color: transparent; }
+
+/* the column is narrow here: the price takes two rows and leaves the trunk alone */
+@media (min-width: 981px) and (max-width: 1279px) {
+  .ny-price { flex-direction: column; align-items: end; gap: 1px; bottom: calc(var(--em) * .3); }
+  .ny-price span { line-height: 1.2; }
+  .ny-price s { display: inline; font-size: 12px; line-height: inherit; }
+  .ny-price b { font-size: calc(var(--em) * 2.4); }
+}
+@media (max-width: 980px) {
+  .hero.ny { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .ny-win { --em: clamp(10px, 1.482vh, 13.34px); }
+  .ny-copy .prompt { margin-bottom: 14px; }
+  .ny-copy h1 { font-size: clamp(52px, 7.4vw, 62px); }
+}
+@media (max-width: 600px) {
+  .hero.ny { padding-top: 8px; }
+  .ny-win { --em: calc((100vw - 66px) / 33); }
+  .ny-host { display: none; }
+  .ny-copy h1 { font-size: clamp(30px, 9.9vw, 54px); }
+  .ny-copy .lead { margin: 18px 0 22px; font-size: 17px; text-wrap: pretty; }
+  .ny-copy .acts { margin-bottom: 24px; }
+  .ny-when { flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 12px; padding-top: 16px; }
+  .ny-left { min-width: 0; }
+  .ny-left b { font-size: 21px; line-height: 26px; min-height: 26px; margin-top: 4px; }
+  .ny-dates { display: contents; }
+  .ny-dates b { font-size: 12px; line-height: 24px; white-space: nowrap; }
+  .ny-dates > span { flex: 0 0 100%; }
+  .ny-log { left: 14px; font-size: min(9.5px, var(--em)); }
+  .ny-price { right: 14px; bottom: calc(var(--em) * .5); flex-direction: column; align-items: end; gap: 1px; }
+  .ny-price span { font-size: min(11px, var(--em) * 1.1); line-height: 1.2; }
+  .ny-price s { display: inline; font-size: min(14px, var(--em) * 1.25); line-height: inherit; }
+  .ny-price b { font-size: calc(var(--em) * 2.6); }
+  .ny-plugs { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); padding: 14px 14px 16px; }
+}
+
+/* the date in a tile's bar stays on one line; the file name gives way */
+.bento .bar i { flex: none; }
+.bento .bar em { white-space: nowrap; }
+.bento .bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* a string of lights along the top of the home page and under the strip */
+.ny-garland, .ny-strip::after {
+  content: ""; position: absolute; z-index: 61; left: 0; right: 0; height: 11px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='11'%3E%3Cpath d='M0 0q36 11 72 0q36 11 72 0q36 11 72 0' fill='none' stroke='%234a4a4a'/%3E%3Ccircle cx='36' cy='7.5' r='2.5' fill='%23fff'/%3E%3Ccircle cx='108' cy='7.5' r='2.5' fill='%23e8231a'/%3E%3Ccircle cx='180' cy='7.5' r='2.5' fill='%239dff9e'/%3E%3C/svg%3E") 50% 0 repeat-x;
+}
+.ny-garland { top: 0; }
+.ny-strip::after { top: 100%; }
+
+/* ------------------------------------------------ the strip above the header */
+.ny-strip {
+  position: relative; z-index: 61; /* over the sticky header, for the lights */
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: 0 .9ch;
+  padding: .62rem clamp(1.1rem, 4vw, 3rem);
+  border-bottom: 1px solid #4a4a4a;
+  background: #070707; color: #cfcfcf;
+  font-family: var(--mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: .78rem; line-height: 1.5; text-decoration: none;
+}
+.ny-strip b { color: var(--ny-green); font-weight: 700; }
+.ny-strip i { font-style: normal; }
+.ny-strip-left { color: var(--ny-green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ny-strip-more { color: #fff; white-space: nowrap; }
+.ny-strip-until::before, .ny-strip-left::before, .ny-strip-more::before { content: "· "; color: var(--ny-dim); }
+.ny-strip:hover .ny-strip-more, .ny-strip:focus-visible .ny-strip-more { color: var(--ny-green); }
+.ny-strip:focus-visible { outline: 1px solid var(--ny-green); outline-offset: -3px; }
+@media (max-width: 1080px) { .ny-strip-offer i { display: none; } }
+/* two short lines on a phone: the offer, then whose it is and how long is left */
+@media (max-width: 700px) {
+  .ny-strip { padding: .5rem 1rem; font-size: clamp(.66rem, 3.25vw, .78rem); }
+  .ny-strip-offer { order: -1; flex: 0 0 100%; text-align: center; color: #fff; font-size: 1.12em; }
+  .ny-strip-offer::first-letter { text-transform: uppercase; }
+  .ny-strip b { font-weight: 400; }
+  .ny-strip b i, .ny-strip-until { display: none; }
+}
+
+/* --------------------------------------------- the offer on /landing, /price */
+.ny-offer {
+  border: 1px solid rgba(157, 255, 158, .45);
+  padding: clamp(1.1rem, 4vw, 1.8rem);
+  margin: 0 0 2.4rem;
+  scroll-margin-top: 6rem;
+}
+.page-main .ny-offer h2 { margin-top: 0; }
+.ny-terms { margin: 1.3rem 0 1.5rem; }
+.ny-terms > div {
+  display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: .2rem 1.4rem;
+  padding: .75rem 0; border-top: 1px solid rgba(255, 255, 255, .1); align-items: baseline;
+}
+.ny-terms dt { color: var(--ny-green); font-size: .82rem; line-height: 1.75; }
+.ny-terms dd { margin: 0; color: #cfcfcf; font: 400 1rem/1.65 var(--sans, system-ui, sans-serif); }
+.page-main .ny-offer-acts {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin: 0;
+}
+.ny-offer-left { color: var(--ny-dim); font-size: .82rem; }
+.ny-offer-left b { color: var(--fg, #e8e8e8); font: 400 .95em var(--mono, monospace); white-space: nowrap; }
+.page-main .ny-note {
+  border-left: 2px solid var(--ny-green); padding-left: 1rem; color: #cfcfcf;
+}
+@media (max-width: 640px) {
+  .ny-terms > div { grid-template-columns: 1fr; }
+}
+
+/* the price table on a phone: both prices in view, the new one under the old */
+@media (max-width: 480px) {
+  .page-table:has(.ny-was) { min-width: 0; }
+  .page-table:has(.ny-was) :is(th, td) { padding-inline: 9px; }
+  .page-table:has(.ny-was) th.price { white-space: normal; }
+  .page-table .price .ny-was { display: block; }
+}
+
+/* ------------------------------------------------------------ the calculator */
+/* the list of lines scrolls; the line that explains the total stays in view */
+.calc-line.is-discount { position: sticky; bottom: 0; background: #050505; }
+.calc-line.is-discount:has(~ .is-discount) { bottom: 1.78rem; }
+/* the request has arrived: green like READY and the total it belongs to */
+.calc-tg-hint.is-sent { color: var(--green); }
+.ny-in { display: none; }
+.is-ny .ny-in { display: inline; color: var(--ny-green); }
+.is-ny .ny-list { text-decoration: line-through; color: #7c7c7c; }

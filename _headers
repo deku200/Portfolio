@@ -1,6 +1,6 @@
 # Cloudflare Workers Assets serves everything in this directory BEFORE the
 # Worker script runs, so worker/index.js never sees a request for /css, /js,
-# /img or the SEO text files and cannot set their headers. This file is the
+# /img, robots.txt or sitemap.xml and cannot set their headers. This file is the
 # only place those headers can come from.
 #
 # Without it every asset arrives as "max-age=0, must-revalidate": zero bytes on
@@ -40,9 +40,6 @@
   Cache-Control: public, max-age=3600
 
 /sitemap.xml
-  Cache-Control: public, max-age=3600
-
-/llms.txt
   Cache-Control: public, max-age=3600
 
 /site.webmanifest

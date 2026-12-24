@@ -100,6 +100,9 @@
 </head>
 <body>
 
+<!--ny-->
+  <div class="ny-garland" aria-hidden="true"></div>
+<!--/ny-->
   <header class="nav menu-host">
     <a class="logo" href="__BASE__/">&lt;SV&gt;</a>
     <nav id="site-menu" class="header-nav" aria-label="Menu">__NAV__</nav>
@@ -111,6 +114,7 @@
   </header>
 
   <main>
+<!--no-ny-->
     <section class="hero">
       <div>
         <p class="prompt" aria-hidden="true">yaroslav@slv_visual:~$ ./build --site --from $400 <span class="c"></span></p>
@@ -140,6 +144,90 @@
         </div>
       </div>
     </section>
+<!--/no-ny-->
+<!--ny-->
+    <section class="hero ny" id="new-year">
+      <div class="ny-copy">
+        <p class="prompt" aria-hidden="true"><span class="ny-host">yaroslav@slv_visual:</span>~$ ./new-year --landing $250 <span class="c"></span></p>
+        <h1>
+          <span data-lang-block="uk">Новий рік — новий&nbsp;сайт.</span><span data-lang-block="en">New year, new&nbsp;site.</span>
+          <span class="h1-2"><span data-lang-block="uk">Лендінг за</span><span data-lang-block="en">Landing page:</span> <b>$250.</b></span>
+        </h1>
+        <p class="lead">
+          <span data-lang-block="uk">Будь-який лендінг з&nbsp;оплатою, Новою Поштою, онлайн-записом і&nbsp;заявками в&nbsp;Telegram. Зазвичай це від&nbsp;$400 плюс доплата за&nbsp;кожен пункт. <b>До&nbsp;10&nbsp;січня все разом&nbsp;—&nbsp;$250.</b></span>
+          <span data-lang-block="en">Any landing page with payments, Nova&nbsp;Poshta, online booking and requests to&nbsp;Telegram. Normally it is from&nbsp;$400 plus a&nbsp;charge for each item. <b>Until 10&nbsp;January, all of&nbsp;it together is&nbsp;$250.</b></span>
+        </p>
+        <div class="acts">
+          <a class="btn" href="https://telegram.me/slv_visual" target="_blank" rel="noopener noreferrer">&gt; <span data-lang-block="uk">Забрати за $250</span><span data-lang-block="en">Get it for $250</span> <span class="c"></span></a>
+          <a class="ghost" href="__BASE__/calculator"><span data-lang-block="uk">→ зібрати в калькуляторі</span><span data-lang-block="en">→ assemble it in the calculator</span></a>
+        </div>
+        <div class="ny-when">
+          <p class="ny-left"><span class="k"><span data-lang-block="uk">до кінця акції</span><span data-lang-block="en">offer ends in</span></span> <b data-ny-left>__NY_LEFT__</b></p>
+          <p class="ny-dates"><b><span data-lang-block="uk">24&nbsp;грудня – 10&nbsp;січня</span><span data-lang-block="en">24&nbsp;Dec – 10&nbsp;Jan</span></b> <span><span data-lang-block="uk">Тільки односторінкові сайти.</span><span data-lang-block="en">One-page sites only.</span> <a href="__NY_TERMS__"><span data-lang-block="uk">Умови</span><span data-lang-block="en">Details</span></a></span></p>
+        </div>
+      </div>
+
+      <!-- The tree is a real, valid HTML document typeset by line length. Without
+           JavaScript it shows as text; js/new-year.js reads the same lines and
+           redraws them on the canvas, where they can be lit. In a line with both
+           languages the two versions have the same length: it is the tree's shape.
+           data-p is the item's price in the regular list; with the base price they
+           add up to the sum struck out next to $250. -->
+      <div class="win ny-win">
+        <div class="bar"><i></i><i></i><i></i><span>~/2027/dom-tree.html</span><em id="ny-state">● connected</em></div>
+        <div class="ny-scene" id="ny-scene">
+          <pre aria-hidden="true">&lt;/&gt;
+&lt;!----&gt;
+&lt;!--2027--&gt;
+&lt;!doctype html&gt;
+&lt;html lang="__LANG__-UA"&gt;
+&lt;head&gt;&lt;!----&gt;
+&lt;title&gt;SV&lt;/title&gt;
+&lt;meta charset=utf-8&gt;
+&lt;base href="https://sv"&gt;
+&lt;link hreflang=en href=/en/&gt;
+&lt;link rel="canonical" href="/"&gt;
+&lt;/head&gt;&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;<span data-lang-block="uk">Лендінг</span><span data-lang-block="en">Landing</span>: $250&lt;/h1&gt;
+&lt;form action="/telegram"&gt;
+&lt;input type="tel" required/&gt;
+&lt;input autocomplete="cc-number"&gt;
+&lt;apple-pay-button&gt;&lt;/apple-pay-button&gt;
+&lt;google-pay-button&gt;&lt;/google-pay-button&gt;
+&lt;input type="datetime-local" name="booking"&gt;
+&lt;select name="nova-poshta"&gt;
+&lt;option&gt;<span data-lang-block="uk">Київ</span><span data-lang-block="en">Kyiv</span>&lt;/option&gt;&lt;/select&gt;
+&lt;button&gt;<span data-lang-block="uk">Забрати за $250</span><span data-lang-block="en">Get it for $250</span>&lt;/button&gt;
+&lt;iframe title="google-map"&gt;&lt;/iframe&gt;
+&lt;dialog id="chat" open&gt;<span data-lang-block="uk">Вітаємо!</span><span data-lang-block="en">Welcome!</span>&lt;/dialog&gt;
+&lt;details&gt;&lt;summary&gt;<span data-lang-block="uk">Ціна?</span><span data-lang-block="en">Cost?</span>&lt;/summary&gt;&lt;/details&gt;
+&lt;time datetime="2027-01-10"&gt;<span data-lang-block="uk">до 10 січня</span><span data-lang-block="en">ends 10 Jan</span>&lt;/time&gt;
+&lt;figure&gt;&lt;img src="/img/work.webp" alt=""&gt;&lt;/figure&gt;
+&lt;footer&gt;&lt;address&gt;yaroslav@slv_visual&lt;/address&gt;&lt;/footer&gt;
+&lt;/form&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          <canvas aria-hidden="true"></canvas>
+          <p class="ny-log" id="ny-log" aria-hidden="true"><span>connect map <i>ok</i></span><span>connect chat <i>ok</i></span><span>10/10 connected</span></p>
+          <p class="ny-price" id="ny-price"><span><span data-lang-block="uk">за прайсом</span><span data-lang-block="en">price list</span> <s data-base="400">$1,380</s></span> <b>$250</b></p>
+        </div>
+        <p class="sr-only" id="ny-plugs-h"><span data-lang-block="uk">Підключення, що входять у $250</span><span data-lang-block="en">Integrations included in the $250</span></p>
+        <ul class="ny-plugs" id="ny-plugs" aria-labelledby="ny-plugs-h">
+          <li data-log="domain+ssl" data-tag="https://sv"><span data-lang-block="uk">Підключення домену і SSL</span><span data-lang-block="en">Domain hookup and SSL</span></li>
+          <li data-log="second-lang" data-p="150" data-tag="hreflang=en"><span data-lang-block="uk">Друга мова</span><span data-lang-block="en">Second language</span></li>
+          <li data-log="telegram" data-p="50" data-tag="/telegram"><span data-lang-block="uk">Заявки в Telegram</span><span data-lang-block="en">Requests to Telegram</span></li>
+          <li data-log="card" data-p="400" data-tag="cc-number"><span data-lang-block="uk">Оплата карткою</span><span data-lang-block="en">Card payments</span></li>
+          <li data-log="apple-pay" data-tag="apple-pay-button">Apple Pay</li>
+          <li data-log="google-pay" data-tag="google-pay-button">Google Pay</li>
+          <li data-log="booking" data-p="100" data-tag="datetime-local"><span data-lang-block="uk">Онлайн-запис</span><span data-lang-block="en">Online booking</span></li>
+          <li data-log="nova-poshta" data-p="200" data-tag="nova-poshta"><span data-lang-block="uk">Нова Пошта</span><span data-lang-block="en">Nova Poshta</span></li>
+          <li data-log="map" data-p="30" data-tag="google-map"><span data-lang-block="uk">Карта проїзду</span><span data-lang-block="en">Map</span></li>
+          <li data-log="chat" data-p="50" data-tag="id=&quot;chat&quot;"><span data-lang-block="uk">Чат і месенджери</span><span data-lang-block="en">Chat and messengers</span></li>
+        </ul>
+      </div>
+    </section>
+<!--/ny-->
 
     <section class="bento" aria-label="slv_visual">
       <a class="win s2 r2 proj" href="__BASE__/projects">
@@ -156,17 +244,17 @@
         </div>
       </a>
 
-      <div class="win"><div class="bar"><i></i><i></i><i></i><span>~/price/landing</span></div>
-        <div class="body"><p class="k"><span data-lang-block="uk">Лендінг</span><span data-lang-block="en">Landing page</span></p><div class="val">$400</div><p class="txt"><span data-lang-block="uk">Односторінковий сайт, що продає одну послугу.</span><span data-lang-block="en">A one-page site that sells one service.</span></p>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>~/price/landing</span><!--ny--><em><span data-lang-block="uk">до 10 січня</span><span data-lang-block="en">until 10 Jan</span></em><!--/ny--></div>
+        <div class="body"><p class="k"><span data-lang-block="uk">Лендінг</span><span data-lang-block="en">Landing page</span><!--ny--> <s class="ny-was">$400</s><!--/ny--></p><!--no-ny--><div class="val">$400</div><!--/no-ny--><!--ny--><div class="val g">$250</div><!--/ny--><p class="txt"><!--no-ny--><span data-lang-block="uk">Односторінковий сайт, що продає одну послугу.</span><span data-lang-block="en">A one-page site that sells one service.</span><!--/no-ny--><!--ny--><span data-lang-block="uk">Оплата, Нова Пошта й онлайн-запис уже в ціні.</span><span data-lang-block="en">Payments, Nova Poshta and booking are in the price.</span><!--/ny--></p>
           <p class="ascii" aria-hidden="true">██████<s>████████████</s></p></div></div>
       <div class="win"><div class="bar"><i></i><i></i><i></i><span>~/price/shop</span></div>
         <div class="body"><p class="k"><span data-lang-block="uk">Інтернет-магазин</span><span data-lang-block="en">Online store</span></p><div class="val">$900</div><p class="txt"><span data-lang-block="uk">Каталог, кошик, оплата, Нова Пошта.</span><span data-lang-block="en">Catalogue, cart, payments, delivery.</span></p>
           <p class="ascii" aria-hidden="true">██████████████<s>████</s></p></div></div>
 
-      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/timeline</span><em><span data-lang-block="uk">4 дні</span><span data-lang-block="en">4 days</span></em></div>
+      <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/timeline</span><em><!--no-ny--><span data-lang-block="uk">4 дні</span><span data-lang-block="en">4 days</span><!--/no-ny--><!--ny--><span data-lang-block="uk">від 4 днів</span><span data-lang-block="en">from 4 days</span><!--/ny--></em></div>
         <div class="body"><p class="k"><span data-lang-block="uk">Від брифу до запуску</span><span data-lang-block="en">From brief to launch</span></p>
           <ul class="steps">
-            <li class="done"><b><span data-lang-block="uk">Д1</span><span data-lang-block="en">D1</span></b><span data-lang-block="uk">бриф, структура, тексти</span><span data-lang-block="en">brief, structure, copy</span></li>
+            <li class="done"><b><span data-lang-block="uk">Д1</span><span data-lang-block="en">D1</span></b><!--no-ny--><span data-lang-block="uk">бриф, структура, тексти</span><span data-lang-block="en">brief, structure, copy</span><!--/no-ny--><!--ny--><span data-lang-block="uk">бриф і структура</span><span data-lang-block="en">brief and structure</span><!--/ny--></li>
             <li class="done"><b><span data-lang-block="uk">Д2</span><span data-lang-block="en">D2</span></b><span data-lang-block="uk">дизайн під ваш бренд</span><span data-lang-block="en">design for your brand</span></li>
             <li class="done"><b><span data-lang-block="uk">Д3</span><span data-lang-block="en">D3</span></b><span data-lang-block="uk">верстка й мобільна версія</span><span data-lang-block="en">build and mobile version</span></li>
             <li><b><span data-lang-block="uk">Д4</span><span data-lang-block="en">D4</span></b><span data-lang-block="uk">домен, SEO, запуск</span><span data-lang-block="en">domain, SEO, launch</span></li>
@@ -174,21 +262,26 @@
           <div class="track"><i></i></div></div></div>
 
       <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/estimate</span><em id="est-state">draft</em></div>
-        <div class="body"><p class="k"><span data-lang-block="uk">Калькулятор — зберіть сайт по деталях</span><span data-lang-block="en">Calculator — assemble your site</span></p>
+        <div class="body"><p class="k"><!--no-ny--><span data-lang-block="uk">Калькулятор — зберіть сайт по деталях</span><span data-lang-block="en">Calculator — assemble your site</span><!--/no-ny--><!--ny--><span data-lang-block="uk">Додайте всі три — ціна та сама</span><span data-lang-block="en">Add all three — same price</span><!--/ny--></p>
           <div class="opts" id="opts">
             <div class="opt on base" data-p="400"><span><span data-lang-block="uk">Лендінг (база)</span><span data-lang-block="en">Landing page (base)</span></span><span>$400</span></div>
+            <!--no-ny-->
             <button type="button" class="opt" aria-pressed="false" data-p="300"><span><span data-lang-block="uk">Повне SEO</span><span data-lang-block="en">Full SEO</span></span><span>+$300</span></button>
+            <!--/no-ny-->
+            <!--ny-->
+            <button type="button" class="opt" aria-pressed="false" data-p="200"><span><span data-lang-block="uk">Нова Пошта</span><span data-lang-block="en">Nova Poshta</span></span><span>+$200</span></button>
+            <!--/ny-->
             <button type="button" class="opt" aria-pressed="false" data-p="400"><span><span data-lang-block="uk">Онлайн-оплата</span><span data-lang-block="en">Online payments</span></span><span>+$400</span></button>
             <button type="button" class="opt" aria-pressed="false" data-p="150"><span><span data-lang-block="uk">Друга мова</span><span data-lang-block="en">Second language</span></span><span>+$150</span></button>
           </div>
-          <div class="total"><div><p class="k"><span data-lang-block="uk">Разом</span><span data-lang-block="en">Total</span></p><div class="val g" id="tot">$400</div></div><a class="btn" href="__BASE__/calculator">&gt; <span data-lang-block="uk">Повний розрахунок</span><span data-lang-block="en">Full estimate</span></a></div></div></div>
+          <div class="total"><div><p class="k"><span data-lang-block="uk">Разом</span><span data-lang-block="en">Total</span></p><!--no-ny--><div class="val g" id="tot">$400</div><!--/no-ny--><!--ny--><div class="val g"><s class="ny-was" id="tot-was">$400</s> $250</div><!--/ny--></div><a class="btn" href="__BASE__/calculator">&gt; <span data-lang-block="uk">Повний розрахунок</span><span data-lang-block="en">Full estimate</span></a></div></div></div>
 
       <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/team</span></div>
         <div class="body"><p class="k"><span data-lang-block="uk">Обираєте виконавця під задачу</span><span data-lang-block="en">Pick the developer for the job</span></p>
           <div class="faces">
-            <div class="face"><img src="/img/yaroslav.webp" alt="Ярослав — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Ярослав</span><span data-lang-block="en">Yaroslav</span></b><em>██████</em> <span data-lang-block="uk">6 років</span><span data-lang-block="en">6 years</span></div>
-            <div class="face"><img src="/img/roman.webp" alt="Роман — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Роман</span><span data-lang-block="en">Roman</span></b><em>███</em>░░░ <span data-lang-block="uk">3 роки</span><span data-lang-block="en">3 years</span></div>
-            <div class="face"><img src="/img/oleksandr.webp" alt="Олександр — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Олександр</span><span data-lang-block="en">Oleksandr</span></b><em>█</em>░░░░░ <span data-lang-block="uk">1 рік</span><span data-lang-block="en">1 year</span></div>
+            <div class="face"><img src="/img/yaroslav.webp" alt="Ярослав — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Ярослав</span><span data-lang-block="en">Yaroslav</span></b><em>██████</em> <span data-lang-block="uk">6 років</span><span data-lang-block="en">6 years</span><!--ny--><br />+$300<!--/ny--></div>
+            <div class="face"><img src="/img/roman.webp" alt="Роман — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Роман</span><span data-lang-block="en">Roman</span></b><em>███</em>░░░ <span data-lang-block="uk">3 роки</span><span data-lang-block="en">3 years</span><!--ny--><br />+$100<!--/ny--></div>
+            <div class="face"><img src="/img/oleksandr.webp" alt="Олександр — розробник slv_visual" loading="lazy" decoding="async" /><b><span data-lang-block="uk">Олександр</span><span data-lang-block="en">Oleksandr</span></b><em>█</em>░░░░░ <span data-lang-block="uk">1 рік</span><span data-lang-block="en">1 year</span><!--ny--><br /><span data-lang-block="uk">у ціні</span><span data-lang-block="en">included</span><!--/ny--></div>
           </div></div></div>
 
       <div class="win s2"><div class="bar"><i></i><i></i><i></i><span>~/support</span></div>
