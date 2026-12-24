@@ -577,6 +577,8 @@
   const goPlain = [...goText].map((n) => n.textContent);
   let quote = build();
   let locked = false; // true once "calculate" has been pressed
+  const sentEl = el("calc-sent"); // in the page only while the New Year event runs
+  let sendGen = 0; // a reply to an estimate that has changed since is not shown
 
   function renderLines() {
     quote = build();
@@ -617,6 +619,8 @@
   function unlock() {
     if (!locked) { renderLines(); return; }
     locked = false;
+    sendGen++;
+    if (sentEl) sentEl.textContent = "";
     countGen++; // any in-flight counter must not repaint over the mask
     totalEl.classList.add("is-masked");
     totalEl.textContent = "$•••";
@@ -781,13 +785,25 @@
 
     // the estimate reaches the admin panel even if the visitor never writes to
     // us — a silent failure here must never break the number on screen
+    const mine = ++sendGen;
+    let sent = false;
+    // during the event this press is what secures the price, so the visitor is
+    // told whether it arrived
+    const say = (uk, en, look = "") => {
+      if (!sentEl || mine !== sendGen) return;
+      sentEl.className = "calc-tg-hint " + look;
+      sentEl.innerHTML = bi(uk, en);
+    };
+    say("Надсилаємо заявку…", "Sending your request…");
     try {
-      await fetch("/api/estimates", {
+      sent = (await fetch("/api/estimates", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload()),
-      });
+      })).ok;
     } catch (_) { /* offline — the visitor still has their price */ }
+    if (sent) say("Заявку отримали. Напишемо вам у Telegram.", "Request received. We will message you on Telegram.", "is-sent");
+    else say("Заявка не надіслалася. Напишіть нам у Telegram.", "Your request did not go through. Message us on Telegram.", "calc-tg-err");
   });
 
   el("calc-reset").addEventListener("click", () => {

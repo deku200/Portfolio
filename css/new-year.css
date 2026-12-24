@@ -184,6 +184,8 @@
 /* the list of lines scrolls; the line that explains the total stays in view */
 .calc-line.is-discount { position: sticky; bottom: 0; background: #050505; }
 .calc-line.is-discount:has(~ .is-discount) { bottom: 1.78rem; }
+/* the request has arrived: green like READY and the total it belongs to */
+.calc-tg-hint.is-sent { color: var(--green); }
 .ny-in { display: none; }
 .is-ny .ny-in { display: inline; color: var(--ny-green); }
 .is-ny .ny-list { text-decoration: line-through; color: #7c7c7c; }
